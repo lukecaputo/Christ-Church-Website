@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christ Episcopal Church | Williamsport, PA</title>
+  <meta name="description" content="Christ Episcopal Church is an inclusive and affirming community of Christian faith in Williamsport, PA. All are welcome.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: '#1e2243', light: '#2a2f54' },
+          gold: { DEFAULT: '#c8a04a', light: '#d4b86a' },
+          cream: '#faf8f3',
+          'warm-gray': '#f5f3ee',
+        },
+        fontFamily: {
+          serif: ['Cormorant Garamond', 'Georgia', 'Times New Roman', 'serif'],
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        }
+      }
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body class="bg-white">
+
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo / Church Name -->
+        <a href="./index.html" class="flex items-center gap-3">
+          <div class="text-white">
+            <div class="font-serif text-xl font-semibold tracking-wide">Christ Episcopal Church</div>
+            <div class="text-xs text-gold-light tracking-widest uppercase">Williamsport, PA</div>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="./index.html" class="nav-link text-white text-sm font-medium tracking-wide">Home</a>
+
+          <div class="dropdown relative">
+            <button class="nav-link text-white text-sm font-medium tracking-wide flex items-center gap-1">
+              About Us
+              <svg class="w-3 h-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50">
+              <a href="./about/our-beliefs.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Beliefs</a>
+              <a href="./about/our-family.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Family</a>
+              <a href="./about/our-history.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our History</a>
+              <a href="./about/our-leadership.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Leadership</a>
+              <a href="./about/our-mission.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Mission</a>
+              <a href="./about/our-people.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our People</a>
+              <a href="./about/our-place.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Place</a>
+              <a href="./about/our-values-and-vision.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Values &amp; Vision</a>
+            </div>
+          </div>
+
+          <div class="dropdown relative">
+            <button class="nav-link text-white text-sm font-medium tracking-wide flex items-center gap-1">
+              What We Do
+              <svg class="w-3 h-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50">
+              <a href="./what-we-do/we-worship.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Worship</a>
+              <a href="./what-we-do/we-serve.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Serve (Outreach)</a>
+              <a href="./what-we-do/we-minister.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Minister (Inreach)</a>
+              <a href="./what-we-do/we-learn.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Learn (Formation)</a>
+              <a href="./what-we-do/we-give.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Give (Stewardship)</a>
+            </div>
+          </div>
+
+          <a href="https://www.episcopalnewsservice.org/" target="_blank" rel="noopener" class="nav-link text-white text-sm font-medium tracking-wide">News</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" class="lg:hidden text-white p-2" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-navy">
+    <div class="flex flex-col h-full">
+      <div class="flex items-center justify-between px-6 py-5">
+        <div class="text-white font-serif text-lg font-semibold">Christ Episcopal Church</div>
+        <button id="mobile-menu-close" class="text-white p-2" aria-label="Close menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="flex-1 px-6 py-4 overflow-y-auto">
+        <a href="./index.html" class="block py-3 text-white text-lg border-b border-white/10">Home</a>
+
+        <div class="border-b border-white/10">
+          <button class="mobile-dropdown-toggle w-full flex items-center justify-between py-3 text-white text-lg">
+            About Us
+            <svg class="dropdown-icon w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden pb-3 pl-4 space-y-2">
+            <a href="./about/our-beliefs.html" class="block py-1.5 text-white/70 text-base">Our Beliefs</a>
+            <a href="./about/our-family.html" class="block py-1.5 text-white/70 text-base">Our Family</a>
+            <a href="./about/our-history.html" class="block py-1.5 text-white/70 text-base">Our History</a>
+            <a href="./about/our-leadership.html" class="block py-1.5 text-white/70 text-base">Our Leadership</a>
+            <a href="./about/our-mission.html" class="block py-1.5 text-white/70 text-base">Our Mission</a>
+            <a href="./about/our-people.html" class="block py-1.5 text-white/70 text-base">Our People</a>
+            <a href="./about/our-place.html" class="block py-1.5 text-white/70 text-base">Our Place</a>
+            <a href="./about/our-values-and-vision.html" class="block py-1.5 text-white/70 text-base">Our Values &amp; Vision</a>
+          </div>
+        </div>
+
+        <div class="border-b border-white/10">
+          <button class="mobile-dropdown-toggle w-full flex items-center justify-between py-3 text-white text-lg">
+            What We Do
+            <svg class="dropdown-icon w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden pb-3 pl-4 space-y-2">
+            <a href="./what-we-do/we-worship.html" class="block py-1.5 text-white/70 text-base">We Worship</a>
+            <a href="./what-we-do/we-serve.html" class="block py-1.5 text-white/70 text-base">We Serve</a>
+            <a href="./what-we-do/we-minister.html" class="block py-1.5 text-white/70 text-base">We Minister</a>
+            <a href="./what-we-do/we-learn.html" class="block py-1.5 text-white/70 text-base">We Learn</a>
+            <a href="./what-we-do/we-give.html" class="block py-1.5 text-white/70 text-base">We Give</a>
+          </div>
+        </div>
+
+        <a href="https://www.episcopalnewsservice.org/" target="_blank" rel="noopener" class="block py-3 text-white text-lg border-b border-white/10">Episcopal News</a>
+      </nav>
+      <div class="px-6 py-6 border-t border-white/10">
+        <p class="text-white/60 text-sm">426 Mulberry St., Williamsport, PA 17701</p>
+        <p class="text-white/60 text-sm">(570) 322-8160</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="background-image: url('./images/Front_Lawn.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+      <p class="text-gold tracking-[0.3em] uppercase text-sm mb-6 font-medium fade-up">The Diocese of the Susquehanna</p>
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold mb-6 leading-tight fade-up">Christ Episcopal Church</h1>
+      <div class="section-divider mx-auto mb-6 fade-up"></div>
+      <p class="text-lg sm:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed fade-up">An inclusive and affirming community of Christian faith in Williamsport, Pennsylvania</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up">
+        <a href="#worship" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Join Us Sunday</a>
+        <a href="#welcome" class="btn-outline rounded-sm text-sm uppercase tracking-widest text-white border-white hover:bg-white hover:text-navy">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section id="welcome" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="fade-up">
+          <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Who We Are</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6 leading-tight">Disciples of Jesus</h2>
+          <div class="section-divider mb-8"></div>
+          <p class="text-gray-600 text-lg leading-relaxed mb-6">Christ Episcopal Church is an inclusive and affirming community of Christian faith focused on social outreach; beautiful and sacred worship forms in the Anglican tradition; and challenging lives of personal discipleship.</p>
+          <p class="text-gray-600 text-lg leading-relaxed mb-8">In the name of Jesus Christ, we serve the city of Williamsport, Lycoming County, and the larger north-central region of Pennsylvania. We'd love for you to come and join us.</p>
+          <a href="./about/our-mission.html" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Our Mission</a>
+        </div>
+        <div class="img-zoom rounded-lg overflow-hidden shadow-2xl fade-up">
+          <img src="./images/BishopsWelcome.jpg" alt="Bishop's welcome at Christ Church" class="w-full h-[500px] object-cover" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Do - Two Column -->
+  <section class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">What We Do</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6">We Pray &amp; We Serve</h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- We Pray -->
+        <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md fade-up">
+          <div class="img-zoom">
+            <img src="./images/bcp.jpg" alt="Worship at Christ Church" class="w-full h-64 object-cover" loading="lazy">
+          </div>
+          <div class="p-8">
+            <h3 class="font-serif text-2xl text-navy font-semibold mb-4">We Pray</h3>
+            <ul class="space-y-3 text-gray-600">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Mid-week and Sunday Eucharists
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Weekly Anglican Rosary
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Seasonal enrichments and studies
+              </li>
+            </ul>
+            <a href="./what-we-do/we-worship.html" class="inline-block mt-6 text-gold font-medium text-sm uppercase tracking-wider hover:text-gold-light transition-colors">Learn More &rarr;</a>
+          </div>
+        </div>
+
+        <!-- We Serve -->
+        <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md fade-up">
+          <div class="img-zoom">
+            <img src="./images/first_saturday_team.jpg" alt="Community outreach" class="w-full h-64 object-cover" loading="lazy">
+          </div>
+          <div class="p-8">
+            <h3 class="font-serif text-2xl text-navy font-semibold mb-4">We Serve</h3>
+            <ul class="space-y-3 text-gray-600">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Christ's Cupboard - a 24-hour emergency food pantry
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Monthly First Saturday Free Meal
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Acts 2 Loans - breaking cycles of poverty
+              </li>
+            </ul>
+            <a href="./what-we-do/we-serve.html" class="inline-block mt-6 text-gold font-medium text-sm uppercase tracking-wider hover:text-gold-light transition-colors">Learn More &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worship Times -->
+  <section id="worship" class="py-24 bg-navy text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" style="background-image: url('./images/slide1.jpg'); background-size: cover; background-position: center;"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="fade-up">
+          <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Join Us</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold mb-6 leading-tight">Sunday Worship</h2>
+          <div class="section-divider mb-8"></div>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-1">Sundays at 10:00 AM</h3>
+                <p class="text-white/70">In-person and online via Zoom</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-1">Wednesdays at 12:00 PM</h3>
+                <p class="text-white/70">Midweek Holy Eucharist &amp; healing prayers</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-1">Join Online</h3>
+                <p class="text-white/70">Can't make it in person? Join us via Zoom every Sunday.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Join on Zoom</a>
+            <a href="./what-we-do/we-worship.html" class="btn-outline rounded-sm text-sm uppercase tracking-widest border-white text-white hover:bg-white hover:text-navy">About Our Worship</a>
+          </div>
+        </div>
+        <div class="img-zoom rounded-lg overflow-hidden shadow-2xl fade-up">
+          <img src="./images/Evensong.jpg" alt="Choral Evensong at Christ Church" class="w-full h-[480px] object-cover" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Our Values</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6">What Guides Us</h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children fade-up">
+        <div class="text-center p-6">
+          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Wasteful Love</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Giving our love freely and generously, just as Christ loves us</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Inclusion</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Welcoming every person into our community of faith</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Exceptional Welcome</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Opening our doors wide to all who seek faith and fellowship</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Active Faith</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Living out our beliefs through service and action in the community</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Strip -->
+  <section class="py-4 bg-cream">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 max-w-7xl mx-auto px-2">
+      <div class="img-zoom aspect-[4/3]"><img src="./images/Fam_night_coloring.jpg" alt="Family night" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="img-zoom aspect-[4/3]"><img src="./images/E_palm_sunday.jpg" alt="Palm Sunday" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="img-zoom aspect-[4/3]"><img src="./images/Lyco_choir.jpg" alt="Lycoming County Choir" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="img-zoom aspect-[4/3]"><img src="./images/Altar_Rail_web.jpg" alt="Altar rail" class="w-full h-full object-cover" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- All Are Welcome CTA -->
+  <section id="all-welcome" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="img-zoom rounded-lg overflow-hidden shadow-2xl fade-up order-2 md:order-1">
+          <img src="./images/our_values_and_vision.jpg" alt="Welcome to Christ Church" class="w-full h-[480px] object-cover" loading="lazy">
+        </div>
+        <div class="fade-up order-1 md:order-2">
+          <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">You Are Welcome</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6 leading-tight">All Are Truly Welcome in This Place</h2>
+          <div class="section-divider mb-8"></div>
+          <p class="text-gray-600 text-lg leading-relaxed mb-6">What are you looking for? Please know that we welcome you wherever you are on your faith journey and whatever questions you have.</p>
+          <p class="text-gray-600 text-lg leading-relaxed mb-8">We are approximately 125 active members in about 80 families. We are all types of people from all sorts of backgrounds. However you describe yourself, we hope you will journey with us.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="./about/our-people.html" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Meet Our People</a>
+            <a href="./about/our-place.html" class="btn-outline rounded-sm text-sm uppercase tracking-widest">Visit Our Place</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 fade-up">
+        <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Resources</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-navy font-semibold">Stay Connected</h2>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6 fade-up">
+        <a href="https://s3.amazonaws.com/dfc_attachments/documents/3324084/Bulletin%20031526%20lent%20four%20no%20organist.pdf" target="_blank" rel="noopener" class="card-hover bg-white rounded-lg p-6 text-center shadow-sm">
+          <svg class="w-10 h-10 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <h3 class="font-serif text-lg text-navy font-semibold mb-1">Sunday Bulletin</h3>
+          <p class="text-gray-500 text-sm">View this week's bulletin</p>
+        </a>
+        <a href="https://s3.amazonaws.com/dfc_attachments/documents/3324085/newsletter%20March%202026.pdf" target="_blank" rel="noopener" class="card-hover bg-white rounded-lg p-6 text-center shadow-sm">
+          <svg class="w-10 h-10 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <h3 class="font-serif text-lg text-navy font-semibold mb-1">Newsletter</h3>
+          <p class="text-gray-500 text-sm">Monthly parish newsletter</p>
+        </a>
+        <a href="https://s3.amazonaws.com/dfc_attachments/public/documents/3323238/Community_Resource_Guide.pdf" target="_blank" rel="noopener" class="card-hover bg-white rounded-lg p-6 text-center shadow-sm">
+          <svg class="w-10 h-10 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <h3 class="font-serif text-lg text-navy font-semibold mb-1">Community Resources</h3>
+          <p class="text-gray-500 text-sm">Lycoming County help guide</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer class="bg-navy text-white">
+    <!-- Contact Bar -->
+    <div class="border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-3 gap-12">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold mb-4">Visit Us</h3>
+            <p class="text-white/70 leading-relaxed">426 Mulberry St.<br>Williamsport, PA 17701-6312</p>
+            <a href="https://maps.google.com/?q=41.243943,-77.001201" target="_blank" rel="noopener" class="inline-block mt-3 text-gold text-sm hover:text-gold-light transition-colors">Get Directions &rarr;</a>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold mb-4">Contact</h3>
+            <p class="text-white/70 mb-2">(570) 322-8160</p>
+            <a href="mailto:christepchurch@gmail.com" class="text-gold hover:text-gold-light transition-colors">christepchurch@gmail.com</a>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold mb-4">Connect</h3>
+            <div class="flex gap-4">
+              <a href="https://www.facebook.com/pages/Christ-Episcopal-Church/185147254846347" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors" aria-label="Facebook">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.77,7.46H14.5v-1.9c0-.9.6-1.1,1-1.1h3V.5h-4.33C10.24.5,9.5,3.44,9.5,5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4Z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/christepchurch/?hl=en" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors" aria-label="Instagram">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2.16c3.2,0,3.58,0,4.85.07,3.25.15,4.77,1.69,4.92,4.92.06,1.27.07,1.65.07,4.85s0,3.58-.07,4.85c-.15,3.23-1.66,4.77-4.92,4.92-1.27.06-1.65.07-4.85.07s-3.58,0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s0-3.58.07-4.85C2.38,3.92,3.9,2.38,7.15,2.23,8.42,2.18,8.8,2.16,12,2.16ZM12,0C8.74,0,8.33,0,7.05.07,2.7.27.27,2.69.07,7.05,0,8.33,0,8.74,0,12s0,3.67.07,4.95c.2,4.36,2.62,6.78,6.98,6.98C8.33,24,8.74,24,12,24s3.67,0,4.95-.07c4.35-.2,6.78-2.62,6.98-6.98C24,15.67,24,15.26,24,12s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67,0,15.26,0,12,0Zm0,5.84A6.16,6.16,0,1,0,18.16,12,6.16,6.16,0,0,0,12,5.84ZM12,16a4,4,0,1,1,4-4A4,4,0,0,1,12,16ZM18.41,4.15a1.44,1.44,0,1,0,1.44,1.44A1.44,1.44,0,0,0,18.41,4.15Z"/></svg>
+              </a>
+            </div>
+            <a href="https://diosusquehanna.org/donate/" target="_blank" rel="noopener" class="inline-block mt-4 btn-primary rounded-sm text-xs uppercase tracking-widest">Make a Donation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/40 text-sm">&copy; 2026 Christ Episcopal Church. All Rights Reserved.</p>
+        <div class="flex items-center gap-6 text-white/40 text-xs">
+          <a href="https://www.episcopalchurch.org/" target="_blank" rel="noopener" class="hover:text-white/70 transition-colors">The Episcopal Church</a>
+          <a href="https://www.diocpa.org/" target="_blank" rel="noopener" class="hover:text-white/70 transition-colors">Diocese of the Susquehanna</a>
+          <a href="https://www.episcopalrelief.org" target="_blank" rel="noopener" class="hover:text-white/70 transition-colors">Episcopal Relief</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./src/main.js"></script>
+</body>
+</html>
