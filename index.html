@@ -1,438 +1,1166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christ Episcopal Church | Williamsport, PA</title>
-  <meta name="description" content="Christ Episcopal Church is an inclusive and affirming community of Christian faith in Williamsport, PA. All are welcome.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          navy: { DEFAULT: '#1e2243', light: '#2a2f54' },
-          gold: { DEFAULT: '#c8a04a', light: '#d4b86a' },
-          cream: '#faf8f3',
-          'warm-gray': '#f5f3ee',
-        },
-        fontFamily: {
-          serif: ['Cormorant Garamond', 'Georgia', 'Times New Roman', 'serif'],
-          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        }
-      }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christ Episcopal Church — Williamsport, PA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0D1F35;
+      --navy-mid:   #1A3455;
+      --gold:       #B8963E;
+      --gold-light: #D4B068;
+      --gold-pale:  #F0E4C0;
+      --cream:      #F8F5EF;
+      --stone:      #EDE8DF;
+      --white:      #FFFFFF;
+      --text:       #1C1C1C;
+      --text-muted: #5A5550;
+      --border:     #DDD8CF;
     }
-  }
-  </script>
-  <link rel="stylesheet" href="./src/styles.css">
+
+    html { scroll-behavior: smooth; scroll-padding-top: 108px; } /* nav 72px + announce bar ~36px */
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+      background: transparent;
+    }
+    nav.scrolled {
+      background: rgba(13,31,53,0.97);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.875rem; text-decoration: none; }
+    .nav-logo-icon { width: 38px; height: 38px; flex-shrink: 0; }
+    .nav-logo-text { display: flex; flex-direction: column; }
+    .nav-logo-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--white); line-height: 1.2; letter-spacing: 0.01em; }
+    .nav-logo-sub  { font-size: 0.68rem; color: var(--gold-light); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; gap: 0; list-style: none; align-items: center; }
+    .nav-links a {
+      display: block; padding: 0.45rem 0.9rem; color: rgba(255,255,255,0.82);
+      text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+      border-radius: 4px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      margin-left: 0.75rem; white-space: nowrap;
+      background: var(--gold) !important; color: var(--white) !important;
+      padding: 0.5rem 1.25rem !important; border-radius: 5px !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+    .nav-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: 0.5rem; flex-direction: column; gap: 5px;
+    }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 680px;
+      background:
+        linear-gradient(to bottom, rgba(13,31,53,0.72) 0%, rgba(13,31,53,0.38) 50%, rgba(13,31,53,0.82) 100%),
+        url('Front_Lawn.jpg') center 30% / cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 2rem 5rem; position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold-light); margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 7vw, 6rem); font-weight: 700;
+      color: var(--white); line-height: 1.08; margin-bottom: 1.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold-light); font-weight: 400; }
+    .hero-tagline {
+      font-size: clamp(1rem, 1.8vw, 1.15rem); color: rgba(255,255,255,0.78);
+      max-width: 540px; margin: 0 auto 3rem; line-height: 1.8; font-weight: 300;
+    }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.5); font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; text-decoration: none;
+      animation: bounce 2.4s ease-in-out infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2.25rem; border-radius: 5px; font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; letter-spacing: 0.05em; transition: all 0.25s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--gold); color: var(--white); }
+    .btn-primary:hover { background: #C9A840; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,150,62,0.4); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.45); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+    /* ── TIMES BAR ── */
+    .times-bar { background: var(--navy-mid); color: white; padding: 1.1rem 2.5rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
+    .times-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center; gap: 3.5rem; flex-wrap: wrap;
+    }
+    .time-item { display: flex; align-items: center; gap: 0.875rem; }
+    .time-rule { width: 1px; height: 36px; background: rgba(255,255,255,0.15); }
+    .time-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold-light); font-weight: 600; margin-bottom: 2px; }
+    .time-value { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: white; font-weight: 400; }
+    .time-link { font-size: 0.72rem; color: rgba(212,176,104,0.8); text-decoration: none; transition: color 0.2s; display: block; }
+    .time-link:hover { color: var(--gold-light); }
+
+    /* ── SHARED ── */
+    section { padding: 7rem 2.5rem; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--navy); line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .section-title.white { color: var(--white); }
+    .lead { font-size: 1.05rem; color: var(--text-muted); line-height: 1.82; max-width: 580px; }
+    .gold-rule { width: 52px; height: 2px; background: var(--gold); margin: 1.75rem 0; }
+
+    /* ── WHO WE ARE ── */
+    .who { background: var(--cream); }
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .who-photo { position: relative; border-radius: 4px; overflow: hidden; box-shadow: 0 28px 72px rgba(0,0,0,0.22); }
+    .who-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center top; display: block; max-height: 520px; }
+    .who-photo-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem 1.75rem 1.5rem;
+      background: linear-gradient(to top, rgba(13,31,53,0.9), transparent);
+    }
+    .who-photo-caption blockquote {
+      font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic;
+      color: rgba(255,255,255,0.92); line-height: 1.55; margin-bottom: 0.4rem;
+    }
+    .who-photo-caption cite { font-size: 0.68rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.15em; }
+    .who-body p { color: var(--text-muted); line-height: 1.85; margin-bottom: 1.1rem; font-size: 0.97rem; }
+    .who-pillars { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .pillar { display: flex; align-items: flex-start; gap: 1.25rem; }
+    .pillar-line { width: 2px; background: var(--gold); flex-shrink: 0; margin-top: 4px; height: 40px; }
+    .pillar-text strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+    .pillar-text span { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── SCRIPTURE INTERSTITIAL ── */
+    .scripture {
+      background: var(--navy); padding: 7rem 2.5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .scripture::before {
+      content: '\201C'; position: absolute; top: -0.5rem; left: 50%; transform: translateX(-50%);
+      font-family: 'Playfair Display', serif; font-size: 20rem; line-height: 1;
+      color: rgba(184,150,62,0.08); pointer-events: none; user-select: none;
+    }
+    .scripture-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+    .scripture-rule { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 2.5rem; }
+    .scripture blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-style: italic; font-weight: 400;
+      color: var(--white); line-height: 1.45; margin-bottom: 2rem;
+    }
+    .scripture cite {
+      display: block; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-light); font-style: normal; font-family: 'Inter', sans-serif;
+    }
+
+    /* ── LITURGICAL LIFE (full-bleed split) ── */
+    .liturgy { padding: 0; background: var(--white); }
+    .liturgy-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+    .liturgy-photo { position: relative; overflow: hidden; }
+    .liturgy-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .liturgy-content {
+      background: var(--navy); display: flex; align-items: center;
+      padding: 5rem 4.5rem;
+    }
+    .liturgy-content .eyebrow { color: var(--gold-light); }
+    .liturgy-content .section-title { color: var(--white); margin-bottom: 1rem; }
+    .liturgy-content .gold-rule { background: var(--gold-light); }
+    .liturgy-body p { color: rgba(255,255,255,0.72); line-height: 1.85; margin-bottom: 1rem; font-size: 0.95rem; }
+    .liturgy-times { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .ltime { display: flex; align-items: center; gap: 1.25rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .ltime:last-child { border-bottom: none; }
+    .ltime-badge {
+      background: var(--gold); border-radius: 4px; padding: 0.35rem 0.75rem;
+      text-align: center; min-width: 62px; flex-shrink: 0;
+    }
+    .ltime-badge-day { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; display: block; }
+    .ltime-badge-time { font-size: 0.95rem; font-weight: 700; line-height: 1.1; }
+    .ltime-badge.ltime-badge--ghost { background: rgba(184,150,62,0.18); border: 1px solid rgba(184,150,62,0.35); }
+    .ltime-badge.ltime-badge--ghost .ltime-badge-day { color: var(--gold-light); }
+    .ltime-badge.ltime-badge--ghost .ltime-badge-time { color: rgba(255,255,255,0.88); font-size: 0.8rem; }
+    .ltime-info strong { display: block; color: var(--white); font-size: 0.9rem; }
+    .ltime-info a { color: var(--gold-light); font-size: 0.78rem; text-decoration: none; }
+    .ltime-info a:hover { text-decoration: underline; }
+
+    /* ── MINISTRIES (photo cards) ── */
+    .ministries { background: var(--cream); }
+    .min-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 3.5rem; }
+    .min-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .min-card {
+      position: relative; border-radius: 4px; overflow: hidden;
+      height: 420px; cursor: pointer; group: '';
+    }
+    .min-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .min-card:hover img { transform: scale(1.05); }
+    .min-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,31,53,0.92) 0%, rgba(13,31,53,0.3) 50%, transparent 75%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem 1.75rem;
+      transition: background 0.4s ease;
+    }
+    .min-card:hover .min-card-overlay {
+      background: linear-gradient(to top, rgba(13,31,53,0.95) 0%, rgba(13,31,53,0.55) 60%, rgba(13,31,53,0.2) 100%);
+    }
+    .min-card-tag { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 0.5rem; }
+    .min-card-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 0.75rem; }
+    .min-card-body {
+      font-size: 0.83rem; color: rgba(255,255,255,0.72); line-height: 1.65;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    }
+    .min-card:hover .min-card-body { max-height: 100px; }
+
+    /* ── LEADERSHIP ── */
+    .leadership { background: var(--white); }
+    .leadership-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 3.5rem; }
+    .leader-card {
+      display: flex; gap: 2rem; padding: 2.5rem;
+      border: 1px solid var(--border); border-radius: 4px; background: var(--cream);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .leader-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    .leader-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; border: 3px solid var(--gold); }
+    .leader-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+    .leader-title { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 0.875rem; }
+    .leader-bio { font-size: 0.87rem; color: var(--text-muted); line-height: 1.75; }
+
+    /* ── EVENTS ── */
+    .events { background: var(--stone); }
+    .events-layout { display: grid; grid-template-columns: 1fr 380px; gap: 4rem; margin-top: 3.5rem; align-items: start; }
+    .event-list { list-style: none; }
+    .event-item {
+      display: grid; grid-template-columns: 72px 1fr;
+      gap: 1.5rem; align-items: baseline; padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .event-item:first-child { border-top: 1px solid var(--border); }
+    .event-date-col { text-align: center; }
+    .event-month { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); font-weight: 700; display: block; }
+    .event-day { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1; color: var(--navy); display: block; }
+    .event-name { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+    .event-time { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .service-card { background: var(--navy); border-radius: 4px; padding: 2.5rem; color: white; }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .service-card > p { font-size: 0.85rem; opacity: 0.65; margin-bottom: 2rem; }
+    .stime-row { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .stime-row:last-of-type { border-bottom: none; margin-bottom: 2rem; }
+    .stime-badge { background: var(--gold); border-radius: 4px; padding: 0.4rem 0.9rem; text-align: center; min-width: 66px; }
+    .stime-badge-day { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; display: block; }
+    .stime-badge-time { font-size: 1.05rem; font-weight: 700; line-height: 1.1; }
+    .stime-info strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .stime-info a { color: var(--gold-light); font-size: 0.78rem; text-decoration: none; }
+    .stime-info a:hover { text-decoration: underline; }
+
+    /* ── GIVING ── */
+    .giving { background: var(--white); }
+    .giving-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .giving-photo { border-radius: 4px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.16); }
+    .giving-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .giving-content .lead { margin-bottom: 1.75rem; }
+    .giving-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2.5rem 0; }
+    .stat { padding: 1.5rem; background: var(--cream); border-radius: 4px; border-left: 3px solid var(--gold); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 0.4rem; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+    /* ── VISIT US ── */
+    .visit { background: var(--cream); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .visit-photo-wrap { position: relative; }
+    .visit-photo-wrap { border-radius: 4px; overflow: hidden; box-shadow: 0 28px 72px rgba(0,0,0,0.2); aspect-ratio: auto; max-height: 620px; }
+    .visit-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; display: block; border-radius: 4px; }
+    .visit-content .lead { margin-bottom: 2.5rem; }
+    .visit-info { display: flex; flex-direction: column; gap: 1.25rem; }
+    .vinfo-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .vinfo-icon {
+      width: 44px; height: 44px; background: var(--navy); border-radius: 4px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .vinfo-text strong { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+    .vinfo-text span, .vinfo-text a { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; display: block; line-height: 1.7; }
+    .vinfo-text a:hover { color: var(--navy); }
+    .visit-ctas { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── CHURCH BANNER ── */
+    .church-banner { position: relative; height: 420px; overflow: hidden; }
+    .church-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+    .church-banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(13,31,53,0.88) 0%, rgba(13,31,53,0.55) 55%, rgba(13,31,53,0.15) 100%);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 5rem;
+    }
+    .banner-eyebrow { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 1rem; }
+    .banner-name { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: white; line-height: 1.15; margin-bottom: 0.75rem; }
+    .banner-addr { font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-bottom: 2rem; }
+    .banner-rule { width: 48px; height: 1px; background: var(--gold); margin-bottom: 2rem; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: rgba(255,255,255,0.72); padding: 5rem 2.5rem 2.5rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+    .footer-brand { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.5rem; }
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: white; line-height: 1.25; }
+    .footer-tagline { font-size: 0.875rem; line-height: 1.8; max-width: 300px; margin-bottom: 2rem; }
+    .footer-contact p { font-size: 0.875rem; line-height: 2; }
+    .footer-contact a { color: var(--gold-light); text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; }
+    .footer-col h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; color: var(--gold-light); margin-bottom: 1.5rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-diocese { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .footer-diocese a { color: var(--gold-light); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .who-grid, .giving-grid, .visit-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .liturgy-wrap { grid-template-columns: 1fr; }
+      .liturgy-photo { height: 360px; }
+      .liturgy-content { padding: 4rem 2.5rem; }
+      .min-header { grid-template-columns: 1fr; gap: 1.25rem; margin-bottom: 2.5rem; }
+      .min-cards { grid-template-columns: 1fr 1fr; }
+      .min-cards .min-card:last-child { grid-column: span 2; height: 300px; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item { height: 260px; }
+      .leadership-grid { grid-template-columns: 1fr; }
+      .events-layout { grid-template-columns: 1fr; }
+      .service-card { order: -1; }
+    }
+    @media (max-width: 800px) {
+      nav.scrolled .nav-links:not(.open) { display: none; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 72px; left: 0; right: 0; background: var(--navy);
+        padding: 1rem 1.5rem; gap: 0.25rem; border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      section { padding: 5rem 1.5rem; }
+      .min-cards { grid-template-columns: 1fr; }
+      .min-cards .min-card:last-child { grid-column: span 1; height: 360px; }
+      .min-card { height: 340px; }
+      .leader-card { flex-direction: column; align-items: flex-start; }
+      .giving-stats { grid-template-columns: 1fr; }
+      .church-banner-overlay { padding: 0 2rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .times-inner { gap: 1.25rem; flex-direction: column; align-items: flex-start; }
+      .time-rule { display: none; }
+    }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announce-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      background: var(--gold); color: var(--navy);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+      padding: 0.55rem 1rem; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+      transition: transform 0.3s ease;
+    }
+    .announce-bar a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+    .announce-bar.dismissed { transform: translateY(-100%); }
+    .announce-dismiss {
+      background: none; border: none; cursor: pointer; padding: 0 0.25rem;
+      font-size: 1rem; line-height: 1; color: var(--navy); opacity: 0.6;
+      position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+    }
+    .announce-dismiss:hover { opacity: 1; }
+    .has-announce nav { top: 36px; }
+    .has-announce .skip-link { top: calc(-100px + 36px); }
+    .has-announce .skip-link:focus { top: calc(1rem + 36px); }
+    @media (max-width: 600px) { .announce-bar { font-size: 0.75rem; padding-right: 2.5rem; text-align: left; } }
+
+    /* ── THIS SUNDAY ── */
+    .this-sunday {
+      background: rgba(184,150,62,0.08); border-left: 3px solid var(--gold);
+      padding: 1rem 1.25rem; margin-bottom: 1.75rem; border-radius: 0 6px 6px 0;
+    }
+    .this-sunday-eyebrow { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.35rem; }
+    .this-sunday-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .this-sunday-meta { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+
+    /* ── BCP CALLOUT ── */
+    .bcp-callout {
+      display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: center;
+      margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .bcp-callout img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; }
+    .bcp-callout-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+    .bcp-callout-text p { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 0.75rem; }
+    .bcp-callout-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .bcp-callout-links a { font-size: 0.78rem; color: var(--gold-light); text-decoration: none; border-bottom: 1px solid rgba(184,150,62,0.35); padding-bottom: 1px; }
+    .bcp-callout-links a:hover { color: var(--gold); border-color: var(--gold); }
+    @media (max-width: 600px) { .bcp-callout { grid-template-columns: 1fr; } }
+
+    /* ── VISIT PHOTOS ── */
+    .visit-photo-wrap { display: flex; flex-direction: column; gap: 1rem; }
+    .visit-photo-wrap img { border-radius: 12px; width: 100%; object-fit: cover; }
+    .visit-photo-wrap img:first-child { height: 300px; }
+    .visit-photo-wrap img:last-child { height: 200px; }
+    .visit-photo-caption { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: -0.5rem; font-style: italic; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--cream); padding: 5rem 2rem; }
+    .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+    .tcard {
+      background: var(--white); border-radius: 12px; padding: 2rem;
+      box-shadow: 0 2px 12px rgba(13,31,53,0.07);
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .tcard-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; }
+    .tcard-quote { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: var(--navy); line-height: 1.6; flex: 1; }
+    .tcard-quote::before { content: '\201C'; }
+    .tcard-quote::after  { content: '\201D'; }
+    .tcard-name { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    @media (max-width: 800px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    /* ── PRAYER REQUEST ── */
+    .prayer { background: var(--navy); padding: 5rem 2rem; text-align: center; }
+    .prayer-inner { max-width: 560px; margin: 0 auto; }
+    .prayer h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: var(--white); margin-bottom: 1rem; }
+    .prayer p { color: rgba(255,255,255,0.7); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.7; }
+    .prayer-form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+    .prayer-form input, .prayer-form textarea {
+      width: 100%; padding: 0.85rem 1rem; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06);
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    }
+    .prayer-form input::placeholder, .prayer-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+    .prayer-form textarea { min-height: 120px; resize: vertical; }
+    .prayer-form button { align-self: flex-end; }
+    @media (max-width: 600px) { .prayer-form button { align-self: stretch; } }
+    .prayer-thanks { display: none; text-align: center; padding: 1.5rem; background: rgba(184,150,62,0.12); border-radius: 8px; border: 1px solid rgba(184,150,62,0.3); }
+    .prayer-thanks p { color: var(--white); font-size: 1rem; line-height: 1.6; }
+    .prayer-thanks .thanks-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+    /* ── SKIP LINK ── */
+    .skip-link { position: absolute; top: -100px; left: 1rem; background: var(--gold); color: var(--white); padding: 0.5rem 1rem; z-index: 9999; border-radius: 4px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: top 0.2s; }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── A11Y enhancements ── */
+    .min-card:focus-within .min-card-body { max-height: 100px; }
+    .gallery-item:focus-within .gallery-label { opacity: 1; }
+    .gallery-item:focus-within img { transform: scale(1.04); }
+    .event-item:hover, .event-item:focus-within { background: rgba(184,150,62,0.06); }
+  </style>
 </head>
-<body class="bg-white">
+<body>
 
-  <!-- Navigation -->
-  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Logo / Church Name -->
-        <a href="./index.html" class="flex items-center gap-3">
-          <div class="text-white">
-            <div class="font-serif text-xl font-semibold tracking-wide">Christ Episcopal Church</div>
-            <div class="text-xs text-gold-light tracking-widest uppercase">Williamsport, PA</div>
-          </div>
-        </a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-        <!-- Desktop Menu -->
-        <div class="hidden lg:flex items-center gap-8">
-          <a href="./index.html" class="nav-link text-white text-sm font-medium tracking-wide">Home</a>
+<!-- ════ ANNOUNCEMENT BAR ════ -->
+<!-- UPDATE SEASONAL: Edit the text and href below each season. Remove this bar when no announcement is active. -->
+<div class="announce-bar" id="announceBar" role="banner" aria-label="Seasonal announcement">
+  <span>Holy Week begins March 29. <a href="#events">Join us for Palm Sunday →</a></span>
+  <button class="announce-dismiss" id="announceDismiss" aria-label="Dismiss announcement">✕</button>
+</div>
 
-          <div class="dropdown relative">
-            <button class="nav-link text-white text-sm font-medium tracking-wide flex items-center gap-1">
-              About Us
-              <svg class="w-3 h-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="dropdown-menu absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50">
-              <a href="./about/our-beliefs.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Beliefs</a>
-              <a href="./about/our-family.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Family</a>
-              <a href="./about/our-history.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our History</a>
-              <a href="./about/our-leadership.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Leadership</a>
-              <a href="./about/our-mission.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Mission</a>
-              <a href="./about/our-people.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our People</a>
-              <a href="./about/our-place.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Place</a>
-              <a href="./about/our-values-and-vision.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">Our Values &amp; Vision</a>
-            </div>
-          </div>
+<!-- ════ NAVIGATION ════ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Christ Episcopal Church home">
+      <svg class="nav-logo-icon" viewBox="0 0 38 38" fill="none">
+        <rect width="38" height="38" rx="3" fill="rgba(255,255,255,0.08)"/>
+        <rect x="17" y="4" width="4" height="30" rx="2" fill="#B8963E"/>
+        <rect x="8" y="12" width="22" height="4" rx="2" fill="#B8963E"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Christ Episcopal Church</span>
+        <span class="nav-logo-sub">Williamsport, Pennsylvania</span>
+      </div>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#worship">Worship</a></li>
+      <li><a href="#ministries">Ministries</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#giving">Giving</a></li>
+      <li><a href="#visit" class="nav-cta">Plan a Visit</a></li>
+    </ul>
+  </div>
+</nav>
 
-          <div class="dropdown relative">
-            <button class="nav-link text-white text-sm font-medium tracking-wide flex items-center gap-1">
-              What We Do
-              <svg class="w-3 h-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="dropdown-menu absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50">
-              <a href="./what-we-do/we-worship.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Worship</a>
-              <a href="./what-we-do/we-serve.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Serve (Outreach)</a>
-              <a href="./what-we-do/we-minister.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Minister (Inreach)</a>
-              <a href="./what-we-do/we-learn.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Learn (Formation)</a>
-              <a href="./what-we-do/we-give.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-cream hover:text-navy transition-colors">We Give (Stewardship)</a>
-            </div>
-          </div>
+<!-- ════ MAIN CONTENT ════ -->
+<main id="main-content">
 
-          <a href="https://www.episcopalnewsservice.org/" target="_blank" rel="noopener" class="nav-link text-white text-sm font-medium tracking-wide">News</a>
-        </div>
+<!-- ════ HERO ════ -->
+<header class="hero">
+  <p class="hero-eyebrow">Christ Episcopal Church</p>
+  <h1>Ancient Faith.<br><em>Open Doors.</em></h1>
+  <p class="hero-tagline">
+    An inclusive and affirming Episcopal community in Williamsport, Pennsylvania that is rooted in the Anglican tradition and alive in service to God and our neighbors.
+  </p>
+  <div class="hero-buttons">
+    <a href="#events" class="btn btn-primary">Upcoming Events</a>
+    <a href="#visit" class="btn btn-outline">Plan a Visit</a>
+  </div>
+  <a href="#about" class="hero-scroll" aria-label="Scroll down">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M10 4v12M4 10l6 6 6-6"/>
+    </svg>
+  </a>
+</header>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-toggle" class="lg:hidden text-white p-2" aria-label="Open menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+<!-- ════ SERVICE TIMES ════ -->
+<div class="times-bar">
+  <div class="times-inner">
+    <div class="time-item">
+      <div>
+        <div class="time-label">Sunday Eucharist</div>
+        <div class="time-value">10:00 AM</div>
+        <a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener" class="time-link">Watch online →</a>
       </div>
     </div>
-  </nav>
-
-  <!-- Mobile Menu Overlay -->
-  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-navy">
-    <div class="flex flex-col h-full">
-      <div class="flex items-center justify-between px-6 py-5">
-        <div class="text-white font-serif text-lg font-semibold">Christ Episcopal Church</div>
-        <button id="mobile-menu-close" class="text-white p-2" aria-label="Close menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+    <div class="time-rule"></div>
+    <div class="time-item">
+      <div>
+        <div class="time-label">Wednesday Eucharist</div>
+        <div class="time-value">12:00 PM</div>
       </div>
-      <nav class="flex-1 px-6 py-4 overflow-y-auto">
-        <a href="./index.html" class="block py-3 text-white text-lg border-b border-white/10">Home</a>
-
-        <div class="border-b border-white/10">
-          <button class="mobile-dropdown-toggle w-full flex items-center justify-between py-3 text-white text-lg">
-            About Us
-            <svg class="dropdown-icon w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="hidden pb-3 pl-4 space-y-2">
-            <a href="./about/our-beliefs.html" class="block py-1.5 text-white/70 text-base">Our Beliefs</a>
-            <a href="./about/our-family.html" class="block py-1.5 text-white/70 text-base">Our Family</a>
-            <a href="./about/our-history.html" class="block py-1.5 text-white/70 text-base">Our History</a>
-            <a href="./about/our-leadership.html" class="block py-1.5 text-white/70 text-base">Our Leadership</a>
-            <a href="./about/our-mission.html" class="block py-1.5 text-white/70 text-base">Our Mission</a>
-            <a href="./about/our-people.html" class="block py-1.5 text-white/70 text-base">Our People</a>
-            <a href="./about/our-place.html" class="block py-1.5 text-white/70 text-base">Our Place</a>
-            <a href="./about/our-values-and-vision.html" class="block py-1.5 text-white/70 text-base">Our Values &amp; Vision</a>
-          </div>
-        </div>
-
-        <div class="border-b border-white/10">
-          <button class="mobile-dropdown-toggle w-full flex items-center justify-between py-3 text-white text-lg">
-            What We Do
-            <svg class="dropdown-icon w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="hidden pb-3 pl-4 space-y-2">
-            <a href="./what-we-do/we-worship.html" class="block py-1.5 text-white/70 text-base">We Worship</a>
-            <a href="./what-we-do/we-serve.html" class="block py-1.5 text-white/70 text-base">We Serve</a>
-            <a href="./what-we-do/we-minister.html" class="block py-1.5 text-white/70 text-base">We Minister</a>
-            <a href="./what-we-do/we-learn.html" class="block py-1.5 text-white/70 text-base">We Learn</a>
-            <a href="./what-we-do/we-give.html" class="block py-1.5 text-white/70 text-base">We Give</a>
-          </div>
-        </div>
-
-        <a href="https://www.episcopalnewsservice.org/" target="_blank" rel="noopener" class="block py-3 text-white text-lg border-b border-white/10">Episcopal News</a>
-      </nav>
-      <div class="px-6 py-6 border-t border-white/10">
-        <p class="text-white/60 text-sm">426 Mulberry St., Williamsport, PA 17701</p>
-        <p class="text-white/60 text-sm">(570) 322-8160</p>
+    </div>
+    <div class="time-rule"></div>
+    <div class="time-item">
+      <div>
+        <div class="time-label">Sunday Bulletin</div>
+        <div class="time-value">Available at Door</div>
+      </div>
+    </div>
+    <div class="time-rule"></div>
+    <div class="time-item">
+      <div>
+        <div class="time-label">Location</div>
+        <div class="time-value">426 Mulberry St.</div>
+        <a href="https://maps.google.com/?q=426+Mulberry+Street+Williamsport+PA+17701" target="_blank" rel="noopener" class="time-link">Get directions →</a>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Hero Section -->
-  <section class="hero-section" style="background-image: url('./images/Front_Lawn.jpg');">
-    <div class="hero-overlay"></div>
-    <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-      <p class="text-gold tracking-[0.3em] uppercase text-sm mb-6 font-medium fade-up">The Diocese of the Susquehanna</p>
-      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold mb-6 leading-tight fade-up">Christ Episcopal Church</h1>
-      <div class="section-divider mx-auto mb-6 fade-up"></div>
-      <p class="text-lg sm:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed fade-up">An inclusive and affirming community of Christian faith in Williamsport, Pennsylvania</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up">
-        <a href="#worship" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Join Us Sunday</a>
-        <a href="#welcome" class="btn-outline rounded-sm text-sm uppercase tracking-widest text-white border-white hover:bg-white hover:text-navy">Learn More</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Who We Are -->
-  <section id="welcome" class="py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        <div class="fade-up">
-          <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Who We Are</p>
-          <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6 leading-tight">Disciples of Jesus</h2>
-          <div class="section-divider mb-8"></div>
-          <p class="text-gray-600 text-lg leading-relaxed mb-6">Christ Episcopal Church is an inclusive and affirming community of Christian faith focused on social outreach; beautiful and sacred worship forms in the Anglican tradition; and challenging lives of personal discipleship.</p>
-          <p class="text-gray-600 text-lg leading-relaxed mb-8">In the name of Jesus Christ, we serve the city of Williamsport, Lycoming County, and the larger north-central region of Pennsylvania. We'd love for you to come and join us.</p>
-          <a href="./about/our-mission.html" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Our Mission</a>
-        </div>
-        <div class="img-zoom rounded-lg overflow-hidden shadow-2xl fade-up">
-          <img src="./images/BishopsWelcome.jpg" alt="Bishop's welcome at Christ Church" class="w-full h-[500px] object-cover" loading="lazy">
+<!-- ════ WHO WE ARE ════ -->
+<section class="who" id="about">
+  <div class="section-inner">
+    <div class="who-grid">
+      <div class="who-photo">
+        <img src="BishopsWelcome.jpg" alt="Christ Episcopal Church community gathering" />
+        <div class="who-photo-caption">
+          <blockquote>"In the name of Jesus Christ, we serve the city of Williamsport."</blockquote>
+          <cite>Our Mission</cite>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- What We Do - Two Column -->
-  <section class="py-24 bg-cream">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 fade-up">
-        <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">What We Do</p>
-        <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6">We Pray &amp; We Serve</h2>
-        <div class="section-divider mx-auto"></div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-12">
-        <!-- We Pray -->
-        <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md fade-up">
-          <div class="img-zoom">
-            <img src="./images/bcp.jpg" alt="Worship at Christ Church" class="w-full h-64 object-cover" loading="lazy">
-          </div>
-          <div class="p-8">
-            <h3 class="font-serif text-2xl text-navy font-semibold mb-4">We Pray</h3>
-            <ul class="space-y-3 text-gray-600">
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                Mid-week and Sunday Eucharists
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                Weekly Anglican Rosary
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                Seasonal enrichments and studies
-              </li>
-            </ul>
-            <a href="./what-we-do/we-worship.html" class="inline-block mt-6 text-gold font-medium text-sm uppercase tracking-wider hover:text-gold-light transition-colors">Learn More &rarr;</a>
-          </div>
-        </div>
-
-        <!-- We Serve -->
-        <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md fade-up">
-          <div class="img-zoom">
-            <img src="./images/first_saturday_team.jpg" alt="Community outreach" class="w-full h-64 object-cover" loading="lazy">
-          </div>
-          <div class="p-8">
-            <h3 class="font-serif text-2xl text-navy font-semibold mb-4">We Serve</h3>
-            <ul class="space-y-3 text-gray-600">
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                Christ's Cupboard - a 24-hour emergency food pantry
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                Monthly First Saturday Free Meal
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                Acts 2 Loans - breaking cycles of poverty
-              </li>
-            </ul>
-            <a href="./what-we-do/we-serve.html" class="inline-block mt-6 text-gold font-medium text-sm uppercase tracking-wider hover:text-gold-light transition-colors">Learn More &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Worship Times -->
-  <section id="worship" class="py-24 bg-navy text-white relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10" style="background-image: url('./images/slide1.jpg'); background-size: cover; background-position: center;"></div>
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        <div class="fade-up">
-          <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Join Us</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold mb-6 leading-tight">Sunday Worship</h2>
-          <div class="section-divider mb-8"></div>
-          <div class="space-y-6">
-            <div class="flex items-start gap-4">
-              <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold mb-1">Sundays at 10:00 AM</h3>
-                <p class="text-white/70">In-person and online via Zoom</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold mb-1">Wednesdays at 12:00 PM</h3>
-                <p class="text-white/70">Midweek Holy Eucharist &amp; healing prayers</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold mb-1">Join Online</h3>
-                <p class="text-white/70">Can't make it in person? Join us via Zoom every Sunday.</p>
-              </div>
+      <div class="who-body">
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="section-title">Disciples of Jesus,<br>Servants of All</h2>
+        <div class="gold-rule"></div>
+        <p>Christ Episcopal Church is an inclusive and affirming community of Christian faith in the heart of Williamsport. We are focused on beautiful and sacred worship in the Anglican tradition, meaningful social outreach, and lives of personal discipleship.</p>
+        <p>Whatever questions you carry, wherever you are on your journey — you are welcome here. All are truly welcome in this place.</p>
+        <div class="who-pillars">
+          <div class="pillar">
+            <div class="pillar-line"></div>
+            <div class="pillar-text">
+              <strong>Sacred Worship</strong>
+              <span>Beautiful liturgy rooted in centuries of Anglican tradition — weekly Eucharist, Evensong, and the Daily Office.</span>
             </div>
           </div>
-          <div class="mt-10 flex flex-wrap gap-4">
-            <a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Join on Zoom</a>
-            <a href="./what-we-do/we-worship.html" class="btn-outline rounded-sm text-sm uppercase tracking-widest border-white text-white hover:bg-white hover:text-navy">About Our Worship</a>
-          </div>
-        </div>
-        <div class="img-zoom rounded-lg overflow-hidden shadow-2xl fade-up">
-          <img src="./images/Evensong.jpg" alt="Choral Evensong at Christ Church" class="w-full h-[480px] object-cover" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Values -->
-  <section class="py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 fade-up">
-        <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Our Values</p>
-        <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6">What Guides Us</h2>
-        <div class="section-divider mx-auto"></div>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children fade-up">
-        <div class="text-center p-6">
-          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
-            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-          </div>
-          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Wasteful Love</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Giving our love freely and generously, just as Christ loves us</p>
-        </div>
-        <div class="text-center p-6">
-          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
-            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-          </div>
-          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Inclusion</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Welcoming every person into our community of faith</p>
-        </div>
-        <div class="text-center p-6">
-          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
-            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          </div>
-          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Exceptional Welcome</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Opening our doors wide to all who seek faith and fellowship</p>
-        </div>
-        <div class="text-center p-6">
-          <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
-            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </div>
-          <h3 class="font-serif text-xl text-navy font-semibold mb-3">Active Faith</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">Living out our beliefs through service and action in the community</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Photo Gallery Strip -->
-  <section class="py-4 bg-cream">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 max-w-7xl mx-auto px-2">
-      <div class="img-zoom aspect-[4/3]"><img src="./images/Fam_night_coloring.jpg" alt="Family night" class="w-full h-full object-cover" loading="lazy"></div>
-      <div class="img-zoom aspect-[4/3]"><img src="./images/E_palm_sunday.jpg" alt="Palm Sunday" class="w-full h-full object-cover" loading="lazy"></div>
-      <div class="img-zoom aspect-[4/3]"><img src="./images/Lyco_choir.jpg" alt="Lycoming County Choir" class="w-full h-full object-cover" loading="lazy"></div>
-      <div class="img-zoom aspect-[4/3]"><img src="./images/Altar_Rail_web.jpg" alt="Altar rail" class="w-full h-full object-cover" loading="lazy"></div>
-    </div>
-  </section>
-
-  <!-- All Are Welcome CTA -->
-  <section id="all-welcome" class="py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        <div class="img-zoom rounded-lg overflow-hidden shadow-2xl fade-up order-2 md:order-1">
-          <img src="./images/our_values_and_vision.jpg" alt="Welcome to Christ Church" class="w-full h-[480px] object-cover" loading="lazy">
-        </div>
-        <div class="fade-up order-1 md:order-2">
-          <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">You Are Welcome</p>
-          <h2 class="font-serif text-4xl sm:text-5xl text-navy font-semibold mb-6 leading-tight">All Are Truly Welcome in This Place</h2>
-          <div class="section-divider mb-8"></div>
-          <p class="text-gray-600 text-lg leading-relaxed mb-6">What are you looking for? Please know that we welcome you wherever you are on your faith journey and whatever questions you have.</p>
-          <p class="text-gray-600 text-lg leading-relaxed mb-8">We are approximately 125 active members in about 80 families. We are all types of people from all sorts of backgrounds. However you describe yourself, we hope you will journey with us.</p>
-          <div class="flex flex-wrap gap-4">
-            <a href="./about/our-people.html" class="btn-primary rounded-sm text-sm uppercase tracking-widest">Meet Our People</a>
-            <a href="./about/our-place.html" class="btn-outline rounded-sm text-sm uppercase tracking-widest">Visit Our Place</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Resources -->
-  <section class="py-20 bg-cream">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12 fade-up">
-        <p class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4">Resources</p>
-        <h2 class="font-serif text-3xl sm:text-4xl text-navy font-semibold">Stay Connected</h2>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-6 fade-up">
-        <a href="https://s3.amazonaws.com/dfc_attachments/documents/3324084/Bulletin%20031526%20lent%20four%20no%20organist.pdf" target="_blank" rel="noopener" class="card-hover bg-white rounded-lg p-6 text-center shadow-sm">
-          <svg class="w-10 h-10 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <h3 class="font-serif text-lg text-navy font-semibold mb-1">Sunday Bulletin</h3>
-          <p class="text-gray-500 text-sm">View this week's bulletin</p>
-        </a>
-        <a href="https://s3.amazonaws.com/dfc_attachments/documents/3324085/newsletter%20March%202026.pdf" target="_blank" rel="noopener" class="card-hover bg-white rounded-lg p-6 text-center shadow-sm">
-          <svg class="w-10 h-10 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-          <h3 class="font-serif text-lg text-navy font-semibold mb-1">Newsletter</h3>
-          <p class="text-gray-500 text-sm">Monthly parish newsletter</p>
-        </a>
-        <a href="https://s3.amazonaws.com/dfc_attachments/public/documents/3323238/Community_Resource_Guide.pdf" target="_blank" rel="noopener" class="card-hover bg-white rounded-lg p-6 text-center shadow-sm">
-          <svg class="w-10 h-10 text-gold mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <h3 class="font-serif text-lg text-navy font-semibold mb-1">Community Resources</h3>
-          <p class="text-gray-500 text-sm">Lycoming County help guide</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / Footer -->
-  <footer class="bg-navy text-white">
-    <!-- Contact Bar -->
-    <div class="border-b border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid md:grid-cols-3 gap-12">
-          <div>
-            <h3 class="font-serif text-2xl font-semibold mb-4">Visit Us</h3>
-            <p class="text-white/70 leading-relaxed">426 Mulberry St.<br>Williamsport, PA 17701-6312</p>
-            <a href="https://maps.google.com/?q=41.243943,-77.001201" target="_blank" rel="noopener" class="inline-block mt-3 text-gold text-sm hover:text-gold-light transition-colors">Get Directions &rarr;</a>
-          </div>
-          <div>
-            <h3 class="font-serif text-2xl font-semibold mb-4">Contact</h3>
-            <p class="text-white/70 mb-2">(570) 322-8160</p>
-            <a href="mailto:christepchurch@gmail.com" class="text-gold hover:text-gold-light transition-colors">christepchurch@gmail.com</a>
-          </div>
-          <div>
-            <h3 class="font-serif text-2xl font-semibold mb-4">Connect</h3>
-            <div class="flex gap-4">
-              <a href="https://www.facebook.com/pages/Christ-Episcopal-Church/185147254846347" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors" aria-label="Facebook">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.77,7.46H14.5v-1.9c0-.9.6-1.1,1-1.1h3V.5h-4.33C10.24.5,9.5,3.44,9.5,5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4Z"/></svg>
-              </a>
-              <a href="https://www.instagram.com/christepchurch/?hl=en" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors" aria-label="Instagram">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2.16c3.2,0,3.58,0,4.85.07,3.25.15,4.77,1.69,4.92,4.92.06,1.27.07,1.65.07,4.85s0,3.58-.07,4.85c-.15,3.23-1.66,4.77-4.92,4.92-1.27.06-1.65.07-4.85.07s-3.58,0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s0-3.58.07-4.85C2.38,3.92,3.9,2.38,7.15,2.23,8.42,2.18,8.8,2.16,12,2.16ZM12,0C8.74,0,8.33,0,7.05.07,2.7.27.27,2.69.07,7.05,0,8.33,0,8.74,0,12s0,3.67.07,4.95c.2,4.36,2.62,6.78,6.98,6.98C8.33,24,8.74,24,12,24s3.67,0,4.95-.07c4.35-.2,6.78-2.62,6.98-6.98C24,15.67,24,15.26,24,12s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67,0,15.26,0,12,0Zm0,5.84A6.16,6.16,0,1,0,18.16,12,6.16,6.16,0,0,0,12,5.84ZM12,16a4,4,0,1,1,4-4A4,4,0,0,1,12,16ZM18.41,4.15a1.44,1.44,0,1,0,1.44,1.44A1.44,1.44,0,0,0,18.41,4.15Z"/></svg>
-              </a>
+          <div class="pillar">
+            <div class="pillar-line"></div>
+            <div class="pillar-text">
+              <strong>Community Outreach</strong>
+              <span>Tangible love in action — our 24-hour food pantry, First Saturday meals, and Acts 2 Loans break cycles of poverty.</span>
             </div>
-            <a href="https://diosusquehanna.org/donate/" target="_blank" rel="noopener" class="inline-block mt-4 btn-primary rounded-sm text-xs uppercase tracking-widest">Make a Donation</a>
+          </div>
+          <div class="pillar">
+            <div class="pillar-line"></div>
+            <div class="pillar-text">
+              <strong>Personal Discipleship</strong>
+              <span>Growing together in faith through Soup &amp; Scripture, Pub Theology, formation programs, and shared study.</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Bottom Bar -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-white/40 text-sm">&copy; 2026 Christ Episcopal Church. All Rights Reserved.</p>
-        <div class="flex items-center gap-6 text-white/40 text-xs">
-          <a href="https://www.episcopalchurch.org/" target="_blank" rel="noopener" class="hover:text-white/70 transition-colors">The Episcopal Church</a>
-          <a href="https://www.diocpa.org/" target="_blank" rel="noopener" class="hover:text-white/70 transition-colors">Diocese of the Susquehanna</a>
-          <a href="https://www.episcopalrelief.org" target="_blank" rel="noopener" class="hover:text-white/70 transition-colors">Episcopal Relief</a>
+<!-- ════ SCRIPTURE INTERSTITIAL ════ -->
+<div class="scripture">
+  <div class="scripture-inner">
+    <div class="scripture-rule"></div>
+    <blockquote>
+      "This is the day that the Lord has made;<br>let us rejoice and be glad in it."
+    </blockquote>
+    <cite>Psalm 118:24</cite>
+  </div>
+</div>
+
+<!-- ════ LITURGICAL LIFE ════ -->
+<div class="liturgy" id="worship">
+  <div class="liturgy-wrap">
+    <div class="liturgy-photo">
+      <img src="our_beliefs_web.jpg" alt="Deacon elevating the Gospel book during the Eucharist" />
+    </div>
+    <div class="liturgy-content">
+      <div>
+        <span class="eyebrow">Worship &amp; Liturgy</span>
+        <h2 class="section-title">Ancient. Beautiful.<br>Alive.</h2>
+        <div class="gold-rule"></div>
+        <div class="liturgy-body">
+          <p>Our worship is grounded in the Book of Common Prayer — a living tradition stretching back to the English Reformation — celebrated with music, mystery, and reverence every week.</p>
+          <p>We welcome all baptized Christians to the Table, and all seekers to our pews.</p>
+        </div>
+        <!-- THIS SUNDAY: UPDATE WEEKLY — sermon title, scripture reference, preacher, date -->
+        <div class="this-sunday">
+          <div class="this-sunday-eyebrow">This Sunday</div>
+          <div class="this-sunday-title">"The Road to Jerusalem"</div>
+          <div class="this-sunday-meta">Fr. Kyle Murphy &nbsp;·&nbsp; Palm Sunday, March 29 &nbsp;·&nbsp; Luke 19:28–40</div>
+        </div>
+        <div class="liturgy-times">
+          <div class="ltime">
+            <div class="ltime-badge">
+              <span class="ltime-badge-day">Sun</span>
+              <span class="ltime-badge-time">10 AM</span>
+            </div>
+            <div class="ltime-info">
+              <strong>Holy Eucharist, Rite II</strong>
+            </div>
+          </div>
+          <div class="ltime">
+            <div class="ltime-badge">
+              <span class="ltime-badge-day">Wed</span>
+              <span class="ltime-badge-time">12 PM</span>
+            </div>
+            <div class="ltime-info">
+              <strong>Midweek Eucharist</strong>
+            </div>
+          </div>
+          <div class="ltime">
+            <div class="ltime-badge ltime-badge--ghost">
+              <span class="ltime-badge-day">Special</span>
+              <span class="ltime-badge-time">Seasons</span>
+            </div>
+            <div class="ltime-info">
+              <strong>Feast Days &amp; Holy Seasons</strong>
+              <a href="#events">View calendar →</a>
+            </div>
+          </div>
+          <div class="ltime">
+            <div class="ltime-badge ltime-badge--ghost">
+              <span class="ltime-badge-day">Online</span>
+              <span class="ltime-badge-time">Sermons</span>
+            </div>
+            <div class="ltime-info">
+              <strong>Watch &amp; Listen</strong>
+              <a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener">Watch live or past sermons →</a>
+            </div>
+          </div>
+        <!-- BCP callout -->
+        <div class="bcp-callout">
+          <img src="bcp.jpg" alt="The Book of Common Prayer" />
+          <div class="bcp-callout-text">
+            <h4>The Book of Common Prayer</h4>
+            <p>For 500 years, the Book of Common Prayer has shaped Anglican worship — every word of our Sunday liturgy comes from it. Pray the Daily Office on any device, or download the pre-formatted monthly edition.</p>
+            <div class="bcp-callout-links">
+              <a href="https://venite.app" target="_blank" rel="noopener">Pray online at Venite.app →</a>
+              <!-- EPUB URL: Replace href below with the direct download link for the monthly Daily Office epub (e.g. from Forward Movement or venite.app) -->
+              <a href="https://venite.app/daily-office" target="_blank" rel="noopener">Download monthly Daily Office (epub) →</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
-  </footer>
+  </div>
+</div>
 
-  <script src="./src/main.js"></script>
+<!-- ════ MINISTRIES ════ -->
+<section class="ministries" id="ministries">
+  <div class="section-inner">
+    <div class="min-header">
+      <div>
+        <span class="eyebrow">Our Ministries</span>
+        <h2 class="section-title">We Pray. We Serve.<br>We Learn Together.</h2>
+      </div>
+      <p class="lead">Our ministry reaches inward and outward — forming disciples while meeting the real needs of our city and county.</p>
+    </div>
+    <div class="min-cards">
+      <div class="min-card" tabindex="0">
+        <img src="E_palm_sunday.jpg" alt="Palm Sunday procession" />
+        <div class="min-card-overlay">
+          <div class="min-card-tag">Worship &amp; Prayer</div>
+          <div class="min-card-title">We Pray</div>
+          <div class="min-card-body">Eucharist, Anglican Rosary, Stations of the Cross, and seasonal prayer gatherings throughout the year.</div>
+        </div>
+      </div>
+      <div class="min-card" tabindex="0">
+        <img src="first_saturday_team.jpg" alt="First Saturday free meal volunteers" />
+        <div class="min-card-overlay">
+          <div class="min-card-tag">Community Outreach</div>
+          <div class="min-card-title">We Serve</div>
+          <div class="min-card-body">Christ's Cupboard 24-hour food pantry, monthly First Saturday free meals, and Acts 2 Loans — breaking cycles of poverty.</div>
+        </div>
+      </div>
+      <div class="min-card" tabindex="0">
+        <img src="Diocesan_Youth_Workshop.jpg" alt="Youth formation workshop" />
+        <div class="min-card-overlay">
+          <div class="min-card-tag">Formation &amp; Education</div>
+          <div class="min-card-title">We Learn</div>
+          <div class="min-card-body">Soup &amp; Scripture, Pub Theology, youth workshops, and discipleship programs for all ages and all questions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LEADERSHIP ════ -->
+<section class="leadership" id="leadership">
+  <div class="section-inner">
+    <span class="eyebrow">Our Leadership</span>
+    <h2 class="section-title">Meet the Team</h2>
+    <div class="gold-rule"></div>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <img src="Kyle_headshot.jpg" alt="Fr. Kyle Murphy, Rector" class="leader-photo" />
+        <div>
+          <div class="leader-name">Fr. Kyle Murphy</div>
+          <div class="leader-title">Rector</div>
+          <p class="leader-bio">Fr. Kyle Murphy is a Pennsylvania native, born and raised in Scranton. He graduated from Lock Haven University in 2006, where he studied Secondary Education and French, and moved to Williamsport that same year. </p><br>
+          <p class="leader-bio">In 2004, he lived and studied at the Université de Haute Alsace in Mulhouse, France, and traveled extensively throughout Europe. Before entering ministry, Fr. Kyle taught French at St. John Neumann for eight years before attending the Stevenson School for Ministry. </p><br>
+          <p class="leader-bio">He is the oldest of five siblings and enjoys time with his extended family.</p>
+        </div>
+      </div>
+      <div class="leader-card">
+        <img src="Chris_Frantz_headshot.jpg" alt="Chris Frantz, Director of Music" class="leader-photo" />
+        <div>
+          <div class="leader-name">Chris Frantz</div>
+          <div class="leader-title">Director of Music</div>
+          <p class="leader-bio">Chris Frantz brings over four decades of experience to his role, having begun organ lessons at age 7 and secured his first organist position at 14. </p><br>
+          <p class="leader-bio">Over the years he has held positions at a large Methodist church, a United Church of Christ, a Presbyterian church, and two Episcopal churches, including 14 years serving simultaneously at St. Mary's and Church of Our Saviour. </p><br>
+          <p class="leader-bio">He describes his role as a ministry of music — one that deepens and reflects his strong faith. Chris describes his role as his ministry of music which complements his strong faith.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+<!-- ════ EVENTS ════ -->
+<section class="events" id="events">
+  <div class="section-inner">
+    <span class="eyebrow">Upcoming Events</span>
+    <h2 class="section-title">Join Us</h2>
+    <div class="gold-rule"></div>
+    <div class="events-layout">
+      <!-- ══ EVENTS: UPDATE MONTHLY ══════════════════════════════════════════
+           To update: edit the <li class="event-item"> blocks below.
+           Each item needs: event-month (3-letter), event-day (number),
+           event-name (title), event-time (time + RSVP note if applicable).
+           For a persistent calendar, embed Google Calendar here instead.
+           ═══════════════════════════════════════════════════════════════ -->
+      <ul class="event-list">
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Mar</span>
+            <span class="event-day">18</span>
+          </div>
+          <div><div class="event-name">Soup and Scripture</div><div class="event-time">6:00 PM · RSVP requested</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Mar</span>
+            <span class="event-day">19</span>
+          </div>
+          <div><div class="event-name">Pub Theology</div><div class="event-time">6:00 PM · RSVP requested</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Mar</span>
+            <span class="event-day">20</span>
+          </div>
+          <div><div class="event-name">Stations of the Cross</div><div class="event-time">6:00 PM</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Mar</span>
+            <span class="event-day">25</span>
+          </div>
+          <div><div class="event-name">Soup and Scripture</div><div class="event-time">6:00 PM · RSVP requested</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Mar</span>
+            <span class="event-day">27</span>
+          </div>
+          <div><div class="event-name">Stations of the Cross</div><div class="event-time">6:00 PM</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Mar</span>
+            <span class="event-day">29</span>
+          </div>
+          <div><div class="event-name">Palm Sunday</div><div class="event-time">10:00 AM</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Apr</span>
+            <span class="event-day">2</span>
+          </div>
+          <div><div class="event-name">Maundy Thursday</div><div class="event-time">7:00 PM</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Apr</span>
+            <span class="event-day">3</span>
+          </div>
+          <div><div class="event-name">Good Friday</div><div class="event-time">Stations 12:00 PM · Service 6:00 PM</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Apr</span>
+            <span class="event-day">4</span>
+          </div>
+          <div><div class="event-name">Easter Vigil</div><div class="event-time">9:00 PM</div></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date-col">
+            <span class="event-month">Apr</span>
+            <span class="event-day">5</span>
+          </div>
+          <div><div class="event-name">Easter Sunday</div><div class="event-time">10:00 AM · All Are Welcome</div></div>
+        </li>
+      </ul>
+      <div class="service-card">
+        <h3>Regular Services</h3>
+        <p>Join us in-person or online every week.</p>
+        <div class="stime-row">
+          <div class="stime-badge">
+            <span class="stime-badge-day">Sun</span>
+            <span class="stime-badge-time">10 AM</span>
+          </div>
+          <div class="stime-info">
+            <strong>Sunday Holy Eucharist</strong>
+            <a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener">Watch online →</a>
+          </div>
+        </div>
+        <div class="stime-row">
+          <div class="stime-badge">
+            <span class="stime-badge-day">Wed</span>
+            <span class="stime-badge-time">12 PM</span>
+          </div>
+          <div class="stime-info">
+            <strong>Midweek Eucharist</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ GIVING ════ -->
+<section class="giving" id="giving">
+  <div class="section-inner">
+    <div class="giving-grid">
+      <div class="giving-photo">
+        <img src="Giving_Tree.jpg" alt="Christ Church Giving Tree — donations for those in need" />
+      </div>
+      <div class="giving-content">
+        <span class="eyebrow">Stewardship &amp; Generosity</span>
+        <h2 class="section-title">Giving that Transforms</h2>
+        <div class="gold-rule"></div>
+        <p class="lead">Your gifts — of time, talent, and treasure — make our ministry possible. Every dollar given to Christ Episcopal Church serves Williamsport and the world.</p>
+        <div class="giving-stats">
+          <div class="stat">
+            <div class="stat-num">24hr</div>
+            <div class="stat-label">Christ's Cupboard Food Pantry</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">1st Sat</div>
+            <div class="stat-label">Monthly Free Community Meal</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Acts 2</div>
+            <div class="stat-label">Interest-Free Poverty-Cycle Loans</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Open</div>
+            <div class="stat-label">To All — No Questions Asked</div>
+          </div>
+        </div>
+        <a href="https://diosusquehanna.org/donate/" class="btn btn-primary" target="_blank" rel="noopener">Give Online →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ VISIT US ════ -->
+<section class="visit" id="visit">
+  <div class="section-inner">
+    <div class="visit-grid">
+      <div>
+        <span class="eyebrow">Plan Your Visit</span>
+        <h2 class="section-title">Come and See</h2>
+        <div class="gold-rule"></div>
+        <p class="lead">We'd love to welcome you. Whether you've been away from church for years or are visiting for the first time, there is a place for you here.</p>
+        <div class="first-sunday">
+          <p class="eyebrow" style="margin-bottom: 0.75rem;">Your First Sunday</p>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li style="display: flex; gap: 0.75rem; align-items: baseline;"><span style="color: var(--gold); font-size: 1.1rem; flex-shrink: 0;">+</span><span><strong>Come as you are.</strong> No dress code. Jeans are welcome alongside vestments.</span></li>
+            <li style="display: flex; gap: 0.75rem; align-items: baseline;"><span style="color: var(--gold); font-size: 1.1rem; flex-shrink: 0;">+</span><span><strong>The service lasts about 75 minutes.</strong> A bulletin in the pew guides you through every word and song.</span></li>
+            <li style="display: flex; gap: 0.75rem; align-items: baseline;"><span style="color: var(--gold); font-size: 1.1rem; flex-shrink: 0;">+</span><span><strong>Children are always welcome.</strong> A nursery and children's formation program are available during the 10 AM service.</span></li>
+            <li style="display: flex; gap: 0.75rem; align-items: baseline;"><span style="color: var(--gold); font-size: 1.1rem; flex-shrink: 0;">+</span><span><strong>All are invited to the Communion table.</strong> You need not be Episcopalian or even baptized to receive.</span></li>
+          </ul>
+        </div>
+        <div class="visit-info">
+          <div class="vinfo-item">
+            <div class="vinfo-icon">📍</div>
+            <div class="vinfo-text">
+              <strong>Address</strong>
+              <span>426 Mulberry Street<br>Williamsport, PA 17701</span>
+            </div>
+          </div>
+          <div class="vinfo-item">
+            <div class="vinfo-icon">📞</div>
+            <div class="vinfo-text">
+              <strong>Phone &amp; Email</strong>
+              <a href="tel:+15703228160">(570) 322-8160</a>
+              <a href="mailto:christepchurch@gmail.com">christepchurch@gmail.com</a>
+            </div>
+          </div>
+          <div class="vinfo-item">
+            <div class="vinfo-icon">🕐</div>
+            <div class="vinfo-text">
+              <strong>Office Hours</strong>
+              <span>Monday – Friday, 9:00 AM – 1:00 PM</span>
+            </div>
+          </div>
+          <div class="vinfo-item">
+            <div class="vinfo-icon">♿</div>
+            <div class="vinfo-text">
+              <strong>Accessibility</strong>
+              <span>Fully accessible entrance and restrooms available</span>
+            </div>
+          </div>
+        </div>
+        <div class="visit-ctas">
+          <a href="https://maps.google.com/?q=426+Mulberry+Street+Williamsport+PA+17701" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+          <a href="mailto:christepchurch@gmail.com?subject=Add%20me%20to%20the%20email%20list" class="btn btn-navy">Join Our Email List</a>
+        </div>
+      </div>
+      <div class="visit-photo-wrap">
+        <img src="our_place.jpg" alt="Christ Episcopal Church — 426 Mulberry Street, Williamsport PA"/>
+        <p class="visit-photo-caption">Enter through the main doors on Mulberry Street — accessible entrance on the south side of the building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<!-- REPLACE placeholder quotes with real parishioner words. Use headshots or candid photos. -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <span class="eyebrow">In Their Own Words</span>
+    <h2 class="section-title" style="color: var(--navy);">Why We Stay</h2>
+    <div class="gold-rule" style="background: var(--gold); margin: 1.25rem 0 0;"></div>
+    <div class="testimonials-grid">
+      <div class="tcard">
+        <img src="Taggarts_Desmonds_web.jpg" alt="Parishioners at Christ Episcopal Church" class="tcard-photo" />
+        <p class="tcard-quote">[REPLACE WITH REAL QUOTE — e.g. "We walked in not knowing anyone and left knowing we'd found our people."]</p>
+        <span class="tcard-name">[Name], parishioner since [year]</span>
+      </div>
+      <div class="tcard">
+        <img src="firstsaturday.jpg" alt="First Saturday meal volunteers" class="tcard-photo" />
+        <p class="tcard-quote">[REPLACE WITH REAL QUOTE — e.g. "The First Saturday meals changed how I see my faith. Service is worship here."]</p>
+        <span class="tcard-name">[Name], [role or year]</span>
+      </div>
+      <div class="tcard">
+        <img src="our_values_and_vision.jpg" alt="Christ Church community" class="tcard-photo" />
+        <p class="tcard-quote">[REPLACE WITH REAL QUOTE — e.g. "After years away from church, I found a place that asked nothing of me except to show up."]</p>
+        <span class="tcard-name">[Name], parishioner since [year]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRAYER REQUEST ════ -->
+<section class="prayer" id="prayer">
+  <div class="prayer-inner">
+    <span class="eyebrow" style="color: var(--gold-light);">We're Here</span>
+    <h2>Send a Prayer Request</h2>
+    <p>Whatever you're carrying, you don't have to carry it alone. Share your request and our clergy will hold it in prayer. Your name is optional.</p>
+    <form class="prayer-form" id="prayerForm">
+      <input type="text" name="name" placeholder="Your name (optional)" autocomplete="name" />
+      <textarea name="request" placeholder="Share your prayer request..." required></textarea>
+      <button type="submit" class="btn btn-primary">Send Request →</button>
+    </form>
+    <div class="prayer-thanks" id="prayerThanks" aria-live="polite">
+      <div class="thanks-icon">✝</div>
+      <p>Your request has been sent. Our clergy will hold you in prayer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CHURCH BANNER ════ -->
+<div class="church-banner">
+  <img src="Front_Lawn.jpg"/>
+  <div class="church-banner-overlay">
+    <p class="banner-eyebrow">A Sacred Place in the Heart of Williamsport</p>
+    <div class="banner-rule"></div>
+    <h2 class="banner-name">Christ Episcopal Church</h2>
+    <p class="banner-addr">426 Mulberry Street · Williamsport, PA 17701</p>
+    <a href="#visit" class="btn btn-primary">Plan a Visit</a>
+  </div>
+</div>
+
+</main><!-- /main-content -->
+
+<!-- ════ FOOTER ════ -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg width="34" height="34" viewBox="0 0 38 38" fill="none">
+            <rect width="38" height="38" rx="3" fill="rgba(255,255,255,0.07)"/>
+            <rect x="17" y="4" width="4" height="30" rx="2" fill="#B8963E"/>
+            <rect x="8" y="12" width="22" height="4" rx="2" fill="#B8963E"/>
+          </svg>
+          <span class="footer-name">Christ Episcopal Church</span>
+        </div>
+        <p class="footer-tagline">An inclusive and affirming Episcopal community in the heart of Williamsport, Pennsylvania. All are welcome in this place.</p>
+        <div class="footer-contact">
+          <p>
+            426 Mulberry Street<br>
+            Williamsport, PA 17701-6312<br>
+            <a href="tel:+15703228160">(570) 322-8160</a><br>
+            <a href="mailto:christepchurch@gmail.com">christepchurch@gmail.com</a>
+          </p>
+        </div>
+      </div>
+      <div>
+        <h4>Our Church</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#leadership">Our Leadership</a></li>
+          <li><a href="#ministries">Our Ministries</a></li>
+          <li><a href="#prayer">Send a Prayer Request</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Worship &amp; Life</h4>
+        <ul class="footer-links">
+          <li><a href="#worship">Sunday Worship</a></li>
+          <li><a href="#events">Upcoming Events</a></li>
+          <li><a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener">Sermons Online</a></li>
+          <li><a href="https://venite.app" target="_blank" rel="noopener">Daily Office (Venite)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get Involved</h4>
+        <ul class="footer-links">
+          <li><a href="https://diosusquehanna.org/donate/" target="_blank" rel="noopener">Make a Donation</a></li>
+          <li><a href="#giving">Our Ministries</a></li>
+          <li><a href="#visit">Plan a Visit</a></li>
+          <li><a href="https://www.episcopalnewsservice.org" target="_blank" rel="noopener">Episcopal News Service</a></li>
+          <li><a href="https://diosusquehanna.org" target="_blank" rel="noopener">Diocese of the Susquehanna</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Christ Episcopal Church · All Rights Reserved.</p>
+      <p class="footer-diocese">A parish of the <a href="https://diosusquehanna.org" target="_blank" rel="noopener">Episcopal Diocese of the Susquehanna</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Transparent nav → solid on scroll
+  const nav = document.getElementById('mainNav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Announcement bar: offset nav + dismiss (with localStorage persistence)
+  const bar = document.getElementById('announceBar');
+  const dismissBtn = document.getElementById('announceDismiss');
+  if (bar && dismissBtn) {
+    if (localStorage.getItem('announce-dismissed')) {
+      bar.classList.add('dismissed');
+    } else {
+      document.documentElement.classList.add('has-announce');
+      nav.style.top = bar.offsetHeight + 'px';
+    }
+    dismissBtn.addEventListener('click', () => {
+      bar.classList.add('dismissed');
+      document.documentElement.classList.remove('has-announce');
+      nav.style.top = '0';
+      localStorage.setItem('announce-dismissed', '1');
+    });
+  }
+
+  // Prayer request form → mailto + thank-you
+  const prayerForm = document.getElementById('prayerForm');
+  const prayerThanks = document.getElementById('prayerThanks');
+  if (prayerForm) {
+    prayerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = prayerForm.elements['name'].value.trim();
+      const request = prayerForm.elements['request'].value.trim();
+      const from = name ? 'From: ' + name + '\n\n' : '';
+      const body = encodeURIComponent(from + request);
+      // Paint thank-you state before handing off to mail client
+      prayerForm.style.display = 'none';
+      if (prayerThanks) prayerThanks.style.display = 'block';
+      requestAnimationFrame(() => {
+        window.location.href = 'mailto:christepchurch@gmail.com?subject=Prayer%20Request&body=' + body;
+      });
+    });
+  }
+</script>
+
 </body>
 </html>
