@@ -8,12 +8,15 @@
   <meta name="theme-color" content="#0D1F35" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='6' fill='%230D1F35'/%3E%3Crect x='17' y='4' width='4' height='30' rx='2' fill='%23B8963E'/%3E%3Crect x='8' y='12' width='22' height='4' rx='2' fill='%23B8963E'/%3E%3C/svg%3E" />
 
-  <!-- Social sharing previews (Facebook, iMessage, etc.).
-       TODO once the live domain is known: add
-       <meta property="og:url" content="https://YOUR-DOMAIN/" />
-       <meta property="og:image" content="https://YOUR-DOMAIN/Front_Lawn.jpg" />
-       (og:image must be a full https:// URL to work.) -->
+  <link rel="canonical" href="https://christchurchwilliamsport.org/" />
+
+  <!-- Social sharing previews (Facebook, iMessage, etc.) -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://christchurchwilliamsport.org/" />
+  <meta property="og:image" content="https://christchurchwilliamsport.org/Front_Lawn.jpg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="794" />
+  <meta property="og:image:alt" content="The front lawn and building of Christ Episcopal Church, Williamsport" />
   <meta property="og:site_name" content="Christ Episcopal Church" />
   <meta property="og:title" content="Christ Episcopal Church — Williamsport, PA" />
   <meta property="og:description" content="An inclusive and affirming Episcopal community rooted in the Anglican tradition and alive in service to God and our neighbors." />
@@ -25,6 +28,8 @@
     "@context": "https://schema.org",
     "@type": "Church",
     "name": "Christ Episcopal Church",
+    "url": "https://christchurchwilliamsport.org/",
+    "image": "https://christchurchwilliamsport.org/Front_Lawn.jpg",
     "description": "An inclusive and affirming Episcopal community in Williamsport, Pennsylvania. Sunday Holy Eucharist at 10:00 AM; Midweek Eucharist Wednesdays at 12:00 PM.",
     "address": {
       "@type": "PostalAddress",
@@ -126,6 +131,10 @@
     }
     .hero-eyebrow::before, .hero-eyebrow::after {
       content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    @media (max-width: 600px) {
+      .hero-eyebrow { letter-spacing: 0.18em; font-size: 0.66rem; }
+      .hero-eyebrow::before, .hero-eyebrow::after { width: 20px; }
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
@@ -237,7 +246,7 @@
     .liturgy { padding: 0; background: var(--white); }
     .liturgy-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
     .liturgy-photo { position: relative; overflow: hidden; }
-    .liturgy-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .liturgy-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; display: block; }
     .liturgy-content {
       background: var(--navy); display: flex; align-items: center;
       padding: 5rem 4.5rem;
@@ -251,7 +260,7 @@
     .ltime:last-child { border-bottom: none; }
     .ltime-badge {
       background: var(--gold); border-radius: 4px; padding: 0.35rem 0.75rem;
-      text-align: center; min-width: 62px; flex-shrink: 0;
+      text-align: center; width: 84px; flex-shrink: 0;
     }
     .ltime-badge-day { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; display: block; }
     .ltime-badge-time { font-size: 0.95rem; font-weight: 700; line-height: 1.1; }
@@ -287,7 +296,7 @@
       font-size: 0.83rem; color: rgba(255,255,255,0.72); line-height: 1.65;
       max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
     }
-    .min-card:hover .min-card-body { max-height: 100px; }
+    .min-card:hover .min-card-body { max-height: 160px; }
 
     /* ── LEADERSHIP ── */
     .leadership { background: var(--white); }
@@ -304,35 +313,8 @@
     .leader-bio { font-size: 0.87rem; color: var(--text-muted); line-height: 1.75; }
     .leader-bio + .leader-bio { margin-top: 1rem; }
 
-    /* ── EVENTS ── */
-    .events { background: var(--stone); }
-    .events-layout { display: grid; grid-template-columns: 1fr 380px; gap: 4rem; margin-top: 3.5rem; align-items: start; }
-    .event-list { list-style: none; }
-    .event-item {
-      display: grid; grid-template-columns: 72px 1fr;
-      gap: 1.5rem; align-items: baseline; padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .event-item:first-child { border-top: 1px solid var(--border); }
-    .event-date-col { text-align: center; }
-    .event-month { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); font-weight: 700; display: block; }
-    .event-day { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1; color: var(--navy); display: block; }
-    .event-name { font-size: 0.95rem; font-weight: 500; color: var(--text); }
-    .event-time { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-    .service-card { background: var(--navy); border-radius: 4px; padding: 2.5rem; color: white; }
-    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .service-card > p { font-size: 0.85rem; opacity: 0.65; margin-bottom: 2rem; }
-    .stime-row { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .stime-row:last-of-type { border-bottom: none; margin-bottom: 2rem; }
-    .stime-badge { background: var(--gold); border-radius: 4px; padding: 0.4rem 0.9rem; text-align: center; min-width: 66px; }
-    .stime-badge-day { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; display: block; }
-    .stime-badge-time { font-size: 1.05rem; font-weight: 700; line-height: 1.1; }
-    .stime-info strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
-    .stime-info a { color: var(--gold-light); font-size: 0.78rem; text-decoration: none; }
-    .stime-info a:hover { text-decoration: underline; }
-
     /* ── GIVING ── */
-    .giving { background: var(--white); }
+    .giving { background: var(--stone); }
     .giving-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
     .giving-photo { border-radius: 4px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.16); }
     .giving-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
@@ -356,8 +338,9 @@
     .vinfo-item { display: flex; gap: 1.25rem; align-items: flex-start; }
     .vinfo-icon {
       width: 44px; height: 44px; background: var(--navy); border-radius: 4px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center; color: var(--gold-light);
     }
+    .vinfo-icon svg { width: 20px; height: 20px; }
     .vinfo-text strong { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
     .vinfo-text span, .vinfo-text a { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; display: block; line-height: 1.7; }
     .vinfo-text a:hover { color: var(--navy); }
@@ -369,7 +352,7 @@
     .church-banner-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(105deg, rgba(13,31,53,0.88) 0%, rgba(13,31,53,0.55) 55%, rgba(13,31,53,0.15) 100%);
-      display: flex; flex-direction: column; justify-content: center; padding: 0 5rem;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 5rem;
     }
     .banner-eyebrow { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 1rem; }
     .banner-name { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: white; line-height: 1.15; margin-bottom: 0.75rem; }
@@ -386,7 +369,7 @@
     .footer-contact p { font-size: 0.875rem; line-height: 2; }
     .footer-contact a { color: var(--gold-light); text-decoration: none; }
     .footer-contact a:hover { text-decoration: underline; }
-    .footer-col h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; color: var(--gold-light); margin-bottom: 1.5rem; }
+    .footer-top h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; color: var(--gold-light); margin-bottom: 1.5rem; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
     .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: white; }
@@ -411,8 +394,6 @@
       .min-cards { grid-template-columns: 1fr 1fr; }
       .min-cards .min-card:last-child { grid-column: span 2; height: 300px; }
       .leadership-grid { grid-template-columns: 1fr; }
-      .events-layout { grid-template-columns: 1fr; }
-      .service-card { order: -1; }
     }
     @media (max-width: 800px) {
       nav.scrolled .nav-links:not(.open) { display: none; }
@@ -482,7 +463,7 @@
     /* ── VISIT PHOTOS ── */
     .visit-photo-wrap { display: flex; flex-direction: column; gap: 1rem; }
     .visit-photo-wrap img {
-      display: block; width: 100%; height: 300px; object-fit: cover; object-position: center 10%;
+      display: block; width: 100%; height: 340px; object-fit: cover; object-position: 55% center;
       border-radius: 12px; box-shadow: 0 28px 72px rgba(0,0,0,0.2);
     }
     .visit-photo-caption { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: -0.5rem; font-style: italic; }
@@ -532,10 +513,9 @@
     .skip-link:focus { top: 1rem; }
 
     /* ── A11Y enhancements ── */
-    .min-card:focus-within .min-card-body { max-height: 100px; }
-    .event-item:hover, .event-item:focus-within { background: rgba(184,150,62,0.06); }
-    .event-empty { padding: 1.5rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
-    .event-empty a { color: var(--navy); }
+    /* Keyboard focus only (not mouse clicks), so a clicked card doesn't stay open */
+    .min-card:focus-visible .min-card-body { max-height: 160px; }
+    .min-card:focus-visible .min-card-overlay { background: linear-gradient(to top, rgba(13,31,53,0.95) 0%, rgba(13,31,53,0.55) 60%, rgba(13,31,53,0.2) 100%); }
     .visually-hidden {
       position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -563,7 +543,7 @@
      dismissed the last one still see this one), and set data-expires to the last day it
      should show (YYYY-MM-DD). The bar hides itself automatically after that date. -->
 <div class="announce-bar" id="announceBar" role="region" aria-label="Announcement" data-id="holy-week-2026" data-expires="2026-03-29">
-  <span>Holy Week begins March 29. <a href="#events">Join us for Palm Sunday →</a></span>
+  <span>Holy Week begins March 29. <a href="#worship">Join us for Palm Sunday →</a></span>
   <button class="announce-dismiss" id="announceDismiss" aria-label="Dismiss announcement"><span aria-hidden="true">✕</span></button>
 </div>
 
@@ -589,7 +569,6 @@
       <li><a href="#worship">Worship</a></li>
       <li><a href="#ministries">Ministries</a></li>
       <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#events">Events</a></li>
       <li><a href="#giving">Giving</a></li>
       <li><a href="#visit" class="nav-cta">Plan a Visit</a></li>
     </ul>
@@ -607,7 +586,7 @@
     An inclusive and affirming Episcopal community in Williamsport, Pennsylvania that is rooted in the Anglican tradition and alive in service to God and our neighbors.
   </p>
   <div class="hero-buttons">
-    <a href="#events" class="btn btn-primary">Upcoming Events</a>
+    <a href="#worship" class="btn btn-primary">Worship With Us</a>
     <a href="#visit" class="btn btn-outline">Plan a Visit</a>
   </div>
   <a href="#about" class="hero-scroll" aria-label="Scroll down">
@@ -659,7 +638,7 @@
       <div class="who-photo">
         <img src="BishopsWelcome.jpg" alt="Christ Episcopal Church community gathering" width="2400" height="674" loading="lazy" decoding="async" />
         <div class="who-photo-caption">
-          <blockquote>"In the name of Jesus Christ, we serve the city of Williamsport."</blockquote>
+          <blockquote>&ldquo;In the name of Jesus Christ, we serve the city of Williamsport.&rdquo;</blockquote>
           <cite>Our Mission</cite>
         </div>
       </div>
@@ -700,9 +679,8 @@
 <!-- ════ SCRIPTURE INTERSTITIAL ════ -->
 <div class="scripture">
   <div class="scripture-inner">
-    <div class="scripture-rule"></div>
     <blockquote>
-      "This is the day that the Lord has made;<br>let us rejoice and be glad in it."
+      &ldquo;This is the day that the Lord has made;<br>let us rejoice and be glad in it.&rdquo;
     </blockquote>
     <cite>Psalm 118:24</cite>
   </div>
@@ -712,7 +690,7 @@
 <div class="liturgy" id="worship">
   <div class="liturgy-wrap">
     <div class="liturgy-photo">
-      <img src="our_beliefs_web.jpg" alt="Deacon elevating the Gospel book during the Eucharist" width="332" height="345" loading="lazy" decoding="async" />
+      <img src="Evensong.jpg" alt="Choir and clergy processing toward the altar during Evensong" width="768" height="526" loading="lazy" decoding="async" />
     </div>
     <div class="liturgy-content">
       <div>
@@ -756,13 +734,12 @@
             </div>
             <div class="ltime-info">
               <strong>Feast Days &amp; Holy Seasons</strong>
-              <a href="#events">View calendar →</a>
             </div>
           </div>
           <div class="ltime">
             <div class="ltime-badge ltime-badge--ghost">
               <span class="ltime-badge-day">Online</span>
-              <span class="ltime-badge-time">Sermons</span>
+              <span class="ltime-badge-time">Zoom</span>
             </div>
             <div class="ltime-info">
               <strong>Livestream</strong>
@@ -845,7 +822,7 @@
         </div>
       </div>
       <div class="leader-card">
-        <img src="Chris_Frantz_headshot.jpg" alt="Chris Frantz, Director of Music" class="leader-photo" width="330" height="481" loading="lazy" decoding="async" />
+        <img src="Chris_Frantz_headshot.jpg" alt="Chris Frantz, Director of Music" class="leader-photo" width="450" height="450" loading="lazy" decoding="async" />
         <div>
           <div class="leader-name">Chris Frantz</div>
           <div class="leader-title">Director of Music</div>
@@ -857,124 +834,6 @@
     </div>
   </div>
   </section>
-
-<!-- ════ EVENTS ════ -->
-<section class="events" id="events">
-  <div class="section-inner">
-    <span class="eyebrow">Upcoming Events</span>
-    <h2 class="section-title">Join Us</h2>
-    <div class="gold-rule"></div>
-    <div class="events-layout">
-      <!-- ══ EVENTS: UPDATE MONTHLY ══════════════════════════════════════════
-           To update: edit the <li class="event-item"> blocks below.
-           Each item needs: event-month (3-letter), event-day (number),
-           event-name (title), event-time (time + RSVP note if applicable),
-           and data-date="YYYY-MM-DD". Past events hide themselves automatically;
-           if every event has passed, the "check back soon" note below appears.
-           For a persistent calendar, embed Google Calendar here instead.
-           ═══════════════════════════════════════════════════════════════ -->
-      <ul class="event-list">
-        <li class="event-item" data-date="2026-03-18">
-          <div class="event-date-col">
-            <span class="event-month">Mar</span>
-            <span class="event-day">18</span>
-          </div>
-          <div><div class="event-name">Soup and Scripture</div><div class="event-time">6:00 PM · RSVP requested</div></div>
-        </li>
-        <li class="event-item" data-date="2026-03-19">
-          <div class="event-date-col">
-            <span class="event-month">Mar</span>
-            <span class="event-day">19</span>
-          </div>
-          <div><div class="event-name">Pub Theology</div><div class="event-time">6:00 PM · RSVP requested</div></div>
-        </li>
-        <li class="event-item" data-date="2026-03-20">
-          <div class="event-date-col">
-            <span class="event-month">Mar</span>
-            <span class="event-day">20</span>
-          </div>
-          <div><div class="event-name">Stations of the Cross</div><div class="event-time">6:00 PM</div></div>
-        </li>
-        <li class="event-item" data-date="2026-03-25">
-          <div class="event-date-col">
-            <span class="event-month">Mar</span>
-            <span class="event-day">25</span>
-          </div>
-          <div><div class="event-name">Soup and Scripture</div><div class="event-time">6:00 PM · RSVP requested</div></div>
-        </li>
-        <li class="event-item" data-date="2026-03-27">
-          <div class="event-date-col">
-            <span class="event-month">Mar</span>
-            <span class="event-day">27</span>
-          </div>
-          <div><div class="event-name">Stations of the Cross</div><div class="event-time">6:00 PM</div></div>
-        </li>
-        <li class="event-item" data-date="2026-03-29">
-          <div class="event-date-col">
-            <span class="event-month">Mar</span>
-            <span class="event-day">29</span>
-          </div>
-          <div><div class="event-name">Palm Sunday</div><div class="event-time">10:00 AM</div></div>
-        </li>
-        <li class="event-item" data-date="2026-04-02">
-          <div class="event-date-col">
-            <span class="event-month">Apr</span>
-            <span class="event-day">2</span>
-          </div>
-          <div><div class="event-name">Maundy Thursday</div><div class="event-time">7:00 PM</div></div>
-        </li>
-        <li class="event-item" data-date="2026-04-03">
-          <div class="event-date-col">
-            <span class="event-month">Apr</span>
-            <span class="event-day">3</span>
-          </div>
-          <div><div class="event-name">Good Friday</div><div class="event-time">Stations 12:00 PM · Service 6:00 PM</div></div>
-        </li>
-        <li class="event-item" data-date="2026-04-04">
-          <div class="event-date-col">
-            <span class="event-month">Apr</span>
-            <span class="event-day">4</span>
-          </div>
-          <div><div class="event-name">Easter Vigil</div><div class="event-time">9:00 PM</div></div>
-        </li>
-        <li class="event-item" data-date="2026-04-05">
-          <div class="event-date-col">
-            <span class="event-month">Apr</span>
-            <span class="event-day">5</span>
-          </div>
-          <div><div class="event-name">Easter Sunday</div><div class="event-time">10:00 AM · All Are Welcome</div></div>
-        </li>
-        <li class="event-empty" id="eventsEmpty" hidden>
-          New events are on the way. <a href="mailto:christepchurch@gmail.com?subject=Add%20me%20to%20the%20email%20list">Join our email list</a>
-          or call the parish office at <a href="tel:+15703228160">(570) 322-8160</a> to hear what's coming up.
-        </li>
-      </ul>
-      <div class="service-card">
-        <h3>Regular Services</h3>
-        <p>Join us in-person or online every week.</p>
-        <div class="stime-row">
-          <div class="stime-badge">
-            <span class="stime-badge-day">Sun</span>
-            <span class="stime-badge-time">10 AM</span>
-          </div>
-          <div class="stime-info">
-            <strong>Sunday Holy Eucharist</strong>
-            <a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener">Watch online →</a>
-          </div>
-        </div>
-        <div class="stime-row">
-          <div class="stime-badge">
-            <span class="stime-badge-day">Wed</span>
-            <span class="stime-badge-time">12 PM</span>
-          </div>
-          <div class="stime-info">
-            <strong>Midweek Eucharist</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ════ GIVING ════ -->
 <section class="giving" id="giving">
@@ -1026,20 +885,20 @@
           <ul class="first-sunday-list">
             <li><span><strong>Come as you are.</strong> No dress code. Jeans are welcome alongside vestments.</span></li>
             <li><span><strong>The service lasts about 75 minutes.</strong> A bulletin in the pew guides you through every word and song.</span></li>
-            <li><span><strong>Children are always welcome.</strong> A nursery and children's formation program are available during the 10 AM service.</span></li>
-            <li><span><strong>All are invited to the Communion table.</strong> You need not be Episcopalian or even baptized to receive.</span></li>
+            <li><span><strong>Children are always welcome.</strong> A nursery is available upstairs, and Sunday school meets on the 2nd and 4th Sundays of the month.</span></li>
+            <li><span><strong>All baptized Christians are welcome at the Table.</strong> You need not be Episcopalian to receive Communion.</span></li>
           </ul>
         </div>
         <div class="visit-info">
           <div class="vinfo-item">
-            <div class="vinfo-icon" aria-hidden="true">📍</div>
+            <div class="vinfo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
             <div class="vinfo-text">
               <strong>Address</strong>
               <span>426 Mulberry Street<br>Williamsport, PA 17701</span>
             </div>
           </div>
           <div class="vinfo-item">
-            <div class="vinfo-icon" aria-hidden="true">📞</div>
+            <div class="vinfo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
             <div class="vinfo-text">
               <strong>Phone &amp; Email</strong>
               <a href="tel:+15703228160">(570) 322-8160</a>
@@ -1047,14 +906,14 @@
             </div>
           </div>
           <div class="vinfo-item">
-            <div class="vinfo-icon" aria-hidden="true">🕐</div>
+            <div class="vinfo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
             <div class="vinfo-text">
               <strong>Office Hours</strong>
               <span>Monday – Friday, 9:00 AM – 1:00 PM</span>
             </div>
           </div>
           <div class="vinfo-item">
-            <div class="vinfo-icon" aria-hidden="true">♿</div>
+            <div class="vinfo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.75"/><path d="M12 8v6h5l2 5"/><path d="M8.5 11.5a5 5 0 1 0 6.9 6.5"/></svg></div>
             <div class="vinfo-text">
               <strong>Accessibility</strong>
               <span>Fully accessible entrance and restrooms available</span>
@@ -1067,7 +926,7 @@
         </div>
       </div>
       <div class="visit-photo-wrap">
-        <img src="our_place.jpg" alt="Christ Episcopal Church — 426 Mulberry Street, Williamsport PA" width="285" height="360" loading="lazy" decoding="async" />
+        <img src="slide5.jpg" alt="The red front doors of Christ Episcopal Church on Mulberry Street" width="1170" height="484" loading="lazy" decoding="async" />
         <p class="visit-photo-caption">Enter through the main doors on Mulberry Street — accessible entrance on the south side of the building.</p>
       </div>
     </div>
@@ -1173,7 +1032,6 @@
         <h4>Worship &amp; Life</h4>
         <ul class="footer-links">
           <li><a href="#worship">Sunday Worship</a></li>
-          <li><a href="#events">Upcoming Events</a></li>
           <li><a href="https://us02web.zoom.us/j/86956475597?pwd=NGFzU2NqbXRFZm5FcExIdERSaSs5Zz09" target="_blank" rel="noopener">Livestream (Zoom)</a></li>
           <li><a href="https://venite.app" target="_blank" rel="noopener">Daily Office (Venite)</a></li>
         </ul>
@@ -1262,16 +1120,6 @@
   if (thisSunday && thisSunday.dataset.date && today <= parseDate(thisSunday.dataset.date)) {
     thisSunday.hidden = false;
   }
-
-  // Events: drop anything already past; show a note if nothing is left
-  const eventItems = document.querySelectorAll('.event-item[data-date]');
-  let upcoming = 0;
-  eventItems.forEach((item) => {
-    if (parseDate(item.dataset.date) < today) item.remove();
-    else upcoming++;
-  });
-  const eventsEmpty = document.getElementById('eventsEmpty');
-  if (eventsEmpty && upcoming === 0) eventsEmpty.hidden = false;
 
   // Footer year
   const year = document.getElementById('year');
